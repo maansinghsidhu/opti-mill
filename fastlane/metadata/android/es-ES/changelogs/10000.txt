@@ -1,0 +1,1 @@
+Versión inicial de OptiMill: Regla de PD y montura con bloqueo de perspectiva de tarjetas, lupas de pupila cruzadas 6x, verificación de altura de segmento y ajuste ANSI, selector de fotos, widget de Glance y OptiMill Pro.

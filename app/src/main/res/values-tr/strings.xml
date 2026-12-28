@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">OptiMill</string>
+    <string name="widget_description">En son Uzak/Yakın PD, monoküler OD/OS ve kayıtlı çerçeve kutusu.</string>
+    <string name="shortcut_calibrate">PD Ölç</string>
+    <string name="shortcut_frame_fit">Çerçeve Uyum Kontrolü</string>
+    <string name="shortcut_scan_rx">Reçete Tara</string>
+
+    <string name="default_profile_name">Birincil Profil</string>
+    <string name="default_relationship">Kendisi</string>
+    <string name="default_profile_notes">ISO/IEC 7810 ID-1 kartı ile kalibre edildi</string>
+    <string name="default_calibration_source">Optik Kalibrasyon Rig</string>
+
+    <string name="badge_free">Ücretsiz Çevrimdışı</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="cd_rx_scanner">Reçete ve Çerçeve Tarayıcısını Aç</string>
+    <string name="cd_pro_upgrade">OptiMill Pro Planları</string>
+    <string name="cd_settings">Laboratuvar Ayarlarını Aç</string>
+    <string name="cd_close">Kapat</string>
+    <string name="cd_delete_profile">Profili Sil</string>
+    <string name="cd_nudge_left">Sola Kaydır</string>
+    <string name="cd_nudge_right">Sağa Kaydır</string>
+    <string name="cd_nudge_up">Yukarı Kaydır</string>
+    <string name="cd_nudge_down">Aşağı Kaydır</string>
+
+    <string name="step_calibrate">1. Kart Kilidi</string>
+    <string name="step_loupes">2. 6x Büyüteç</string>
+    <string name="step_frame_fit">3. Uyum &amp; Seg</string>
+    <string name="step_vault">Kasa</string>
+
+    <string name="calibrate_heading">Kart Genişliği Perspektif Kilidi</string>
+    <string name="calibrate_subtitle">Alt milimetre ölçeğini çevrimdışı kilitlemek için camgöbeği kenarları herhangi bir standart 85.60 mm kartla hizalayın.</string>
+    <string name="hud_card_lock">ID-1 Kilidi</string>
+    <string name="hud_far_pd">Uzak PD</string>
+    <string name="hud_seg_height">Seg Yüksekliği</string>
+
+    <string name="ref_id1_card">ID-1 Kartı (85.60 mm)</string>
+    <string name="ref_coin">Madeni Para (24.26 mm)</string>
+    <string name="ref_ruler_50">Cetvel (50.00 mm)</string>
+    <string name="label_tilt_deg">Perspektif Eğimi: %1$.1f°</string>
+
+    <string name="btn_photo_picker">Fotoğraf Seç</string>
+    <string name="btn_camera_capture">Kamera</string>
+    <string name="btn_reset_rig">Rigi Sıfırla</string>
+    <string name="btn_next_loupes">Sonraki: 6x Bebek Büyüteç</string>
+    <string name="btn_next_frame_fit">Sonraki: Seg Yüksekliği &amp; Uyum</string>
+
+    <string name="label_far_pd_short">Uzak PD</string>
+    <string name="label_near_pd_short">Yakın PD</string>
+    <string name="label_od_mono">OD (Sağ) Mono</string>
+    <string name="label_os_mono">OS (Sol) Mono</string>
+
+    <string name="target_od">OD Sağ</string>
+    <string name="target_bridge">Köprü</string>
+    <string name="target_os">OS Sol</string>
+
+    <string name="btn_save_result">Sonucu Kaydet</string>
+    <string name="btn_share_order">Siparişi Paylaş</string>
+    <string name="share_order_chooser">OptiMill Optik Siparişini Paylaş</string>
+
+    <string name="label_frame_pd">Çerçeve PD (Merkezden Kaçıklık)</string>
+    <string name="verdict_ideal">İdeal Optik Merkez: Bu çerçeve için minimum lens merkezden kaçıklığı.</string>
+    <string name="verdict_slight">Hafif Merkezden Kaçıklık: Standart tek odaklı lensler için kabul edilebilir.</string>
+    <string name="verdict_wide">Geniş Köprü Uyarısı: Daha dar bir köprü veya lens genişliği düşünün.</string>
+    <string name="verdict_tight">Dar Köprü Uyarısı: Çerçeve PD\'si anatomik PD\'nizden daha dar.</string>
+
+    <string name="label_lens_width_a">Lens Genişliği (A): %1$.0f mm</string>
+    <string name="label_bridge_dbl">Köprü (DBL): %1$.0f mm</string>
+    <string name="matrix_title">ANSI Çerçeve Karşılaştırma Matrisi</string>
+    <string name="btn_scan_rx">Reçete / Sap Tara</string>
+
+    <string name="vault_profiles_title">Aile Optik Profilleri</string>
+    <string name="btn_add_profile">Profil Ekle</string>
+    <string name="vault_exports_title">Optisyen Dışa Aktarımları &amp; Raporlar</string>
+    <string name="btn_export_pdf">Optisyen PDF</string>
+    <string name="btn_export_csv">CSV Dışa Aktar</string>
+    <string name="vault_history_title">Ölçüm Geçmişi</string>
+    <string name="vault_history_empty">Henüz kaydedilen ölçüm yok. İkili Büyüteçten bir okuma kaydedin.</string>
+
+    <string name="pro_sheet_title">OptiMill Pro Laboratuvarı</string>
+    <string name="pro_sheet_subtitle" formatted="false">Temel PD ve segment yüksekliği ölçümü %100 çevrimdışı ücretsiz kalır. Aile kasaları, Gemini Reçete ayrıştırma ve markalı optisyen PDF\'leri için yükseltin.</string>
+    <string name="pro_perk_rx_ocr">Gemini 2.5 Flash Reçete kağıdı ve sap damgası OCR</string>
+    <string name="pro_perk_family_vault">Sınırsız aile optik profili ve Bulut Eşitleme</string>
+    <string name="pro_perk_pdf_export">Markalı optisyene hazır PDF doğrulama sayfaları</string>
+    <string name="pro_perk_matrix_distance">Çoklu çift çerçeve matrisi ve özel yakın ön ayarlar</string>
+    <string name="pro_pending_notice">Play satın alımınız onay bekliyor.</string>
+    <string name="plan_monthly_title">Aylık Lab Kartı</string>
+    <string name="plan_yearly_title">Yıllık Lab Kartı</string>
+    <string name="plan_lifetime_title">Ömür Boyu Pro Kilidi</string>
+    <string name="plan_best_value_badge" formatted="false">En İyi Değer · %48 Tasarruf Edin</string>
+    <string name="btn_unlock_plan">Kilidi Aç</string>
+    <string name="btn_restore_purchases">Satın Alımları Geri Yükle</string>
+
+    <string name="settings_title">Laboratuvar Ayarları</string>
+    <string name="settings_theme_label">Görünüm</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_dynamic_color_desc">Klinik camgöbeği yerine duvar kağıdı paletini kullan</string>
+    <string name="settings_reading_distance">Yakın PD Okuma Mesafesi</string>
+    <string name="preset_distance_mm">%1$d mm</string>
+    <string name="settings_cloud_sync_title">İsteğe Bağlı Bulut Optik Kasası</string>
+    <string name="settings_cloud_local_only">Yalnızca yerel mod aktif (hesap gerekmez)</string>
+    <string name="btn_google_signin_optional">Google ile Giriş Yap</string>
+    <string name="btn_sync_now">Kasayı Şimdi Eşitle</string>
+    <string name="btn_sign_out">Çıkış Yap</string>
+    <string name="settings_debug_pro_preview">Hata Ayıklama / Pro Önizleme Testi</string>
+    <string name="settings_debug_pro_preview_desc">QA doğrulaması için Pro özelliklerini çevrimdışı önizle</string>
+
+    <string name="rx_sheet_title">Reçete ve Çerçeve Sapı Tarayıcısı</string>
+    <string name="rx_sheet_desc">Buruşturulmuş gözlükçü reçete kağıtlarını veya çerçeve sapı yazılarını (örn. 52-18-140) Gemini 2.5 Flash veya çevrimdışı ayrıştırıcı ile ayrıştırın.</string>
+    <string name="rx_input_label">Reçete veya Çerçeve Yazıları</string>
+    <string name="rx_input_placeholder">OD -2.00 -0.50 x088 OS -1.75 ADD +1.50 52-18-140</string>
+    <string name="btn_pick_rx_photo">Reçete Fotoğrafı Seç</string>
+    <string name="btn_parse_rx">Reçeteyi Ayrıştır</string>
+    <string name="btn_load_sample_rx">Örnek Reçete Kağıdı Yükle</string>
+    <string name="rx_parsed_header">Ayrıştırılmış Parametreler (%1$s)</string>
+
+    <string name="dialog_new_profile_title">Yeni Aile Optik Profili</string>
+    <string name="dialog_profile_name_label">İsim</string>
+    <string name="dialog_profile_rel_label">İlişki</string>
+    <string name="btn_save_profile">Profil Oluştur</string>
+    <string name="btn_cancel">İptal</string>
+
+    <string name="msg_measurement_saved">Optik ölçüm profile kaydedildi.</string>
+    <string name="msg_profile_created">Aile optik profili oluşturuldu.</string>
+    <string name="msg_keep_one_profile">Kasada en az bir profil kalmalıdır.</string>
+    <string name="source_photo_picker">Android Fotoğraf Seçici</string>
+    <string name="source_camera_capture">Kamera Çekimi</string>
+    <string name="msg_photo_imported">Fotoğraf Kalibrasyon Rigi\'ne aktarıldı.</string>
+    <string name="msg_photo_failed">Seçilen görüntü kod çözülemedi.</string>
+    <string name="msg_rx_parsed">Reçete ve çerçeve özellikleri uygulandı.</string>
+    <string name="msg_cloud_connected">OptiMill Bulut Kasasına bağlandı.</string>
+    <string name="msg_cloud_unavailable">Bulut eşitleme çevrimdışı kullanılamıyor.</string>
+    <string name="msg_cloud_synced_count">%1$d profil Bulut Kasasına eşitlendi.</string>
+</resources>

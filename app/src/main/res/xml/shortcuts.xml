@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:shortcutId="measure_pd"
+        android:shortcutShortLabel="@string/shortcut_calibrate">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetClass="com.northfield.optimill.MainActivity"
+            android:targetPackage="com.northfield.optimill" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:shortcutId="frame_fit"
+        android:shortcutShortLabel="@string/shortcut_frame_fit">
+        <intent
+            android:action="com.northfield.optimill.action.FRAME_FIT"
+            android:targetClass="com.northfield.optimill.MainActivity"
+            android:targetPackage="com.northfield.optimill" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:shortcutId="scan_rx"
+        android:shortcutShortLabel="@string/shortcut_scan_rx">
+        <intent
+            android:action="com.northfield.optimill.action.SCAN_RX"
+            android:targetClass="com.northfield.optimill.MainActivity"
+            android:targetPackage="com.northfield.optimill" />
+    </shortcut>
+</shortcuts>

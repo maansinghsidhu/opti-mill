@@ -1,0 +1,1 @@
+Meça distância interpupilar, altura de segmento e ajuste de armação offline.

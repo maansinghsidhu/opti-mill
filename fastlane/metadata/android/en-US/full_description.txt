@@ -1,0 +1,13 @@
+OptiMill is an offline-first optical pupillary distance (PD), progressive segment height, and ANSI frame-fit ruler built for ordering eyeglasses with clinical confidence.
+
+KEY FREE FEATURES (100% OFFLINE, ZERO FORCED LOGIN, ZERO ADS):
+- Card-Width Perspective Lock: Calibrate sub-millimeter scale against any standard ISO/IEC 7810 ID-1 card (85.60 mm), coin, or 50 mm span with perspective tilt compensation.
+- Dual-Eye 6x Magnified Pupil Loupes: Align left (OS) and right (OD) corneal reflexes and nasal bridge centerline using 0.5 mm vernier reticules and 0.1 mm precision D-pad nudging.
+- Far, Near & Monocular PD: Compute binocular far PD, near convergence PD, and left/right monocular PD simultaneously.
+- Progressive Segment Height & Frame Fit: Check bifocal/progressive seg height, ANSI frame box (A-DBL-Temple), per-eye optical decentration, and fit verdicts.
+- Android Photo Picker & Local Vault: Import photos without permissions or accounts, save profiles locally, and share plain-text optical orders.
+
+OPTIMILL PRO FEATURES:
+- Gemini 2.5 Flash Rx & Temple OCR: Parse crumpled optometrist Rx slips and printed frame-arm size markings into structured profiles.
+- Unlimited Family Optical Vault & Cloud Sync across devices.
+- Branded optician-ready PDF verification sheets and multi-pair frame comparison matrix.

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">OptiMill</string>
+    <string name="widget_description">DP de perto/longe, monocular OD/OS e aro da armação salvos.</string>
+    <string name="shortcut_calibrate">Medir DP</string>
+    <string name="shortcut_frame_fit">Ajuste de armação</string>
+    <string name="shortcut_scan_rx">Escanear receita</string>
+
+    <string name="default_profile_name">Perfil principal</string>
+    <string name="default_relationship">Próprio</string>
+    <string name="default_profile_notes">Calibrado com cartão ID-1 ISO/IEC 7810</string>
+    <string name="default_calibration_source">Mesa de calibração óptica</string>
+
+    <string name="badge_free">Grátis offline</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="cd_rx_scanner">Abrir scanner de receita e armação</string>
+    <string name="cd_pro_upgrade">Planos OptiMill Pro</string>
+    <string name="cd_settings">Abrir ajustes do laboratório</string>
+    <string name="cd_close">Fechar</string>
+    <string name="cd_delete_profile">Excluir perfil</string>
+    <string name="cd_nudge_left">Ajustar para a esquerda</string>
+    <string name="cd_nudge_right">Ajustar para a direita</string>
+    <string name="cd_nudge_up">Ajustar para cima</string>
+    <string name="cd_nudge_down">Ajustar para baixo</string>
+
+    <string name="step_calibrate">1. Trava de cartão</string>
+    <string name="step_loupes">2. Lupas 6x</string>
+    <string name="step_frame_fit">3. Ajuste e alt.</string>
+    <string name="step_vault">Cofre</string>
+
+    <string name="calibrate_heading">Trava de perspectiva por largura de cartão</string>
+    <string name="calibrate_subtitle">Alinhe as bordas ciano com qualquer cartão padrão ID-1 de 85,60 mm para travar a escala submétrica offline.</string>
+    <string name="hud_card_lock">Trava ID-1</string>
+    <string name="hud_far_pd">DP de longe</string>
+    <string name="hud_seg_height">Alt. segmento</string>
+
+    <string name="ref_id1_card">Cartão ID-1 (85,60 mm)</string>
+    <string name="ref_coin">Moeda (24,26 mm)</string>
+    <string name="ref_ruler_50">Régua (50,00 mm)</string>
+    <string name="label_tilt_deg">Inclinação de perspectiva: %1$.1f°</string>
+
+    <string name="btn_photo_picker">Escolher foto</string>
+    <string name="btn_camera_capture">Câmera</string>
+    <string name="btn_reset_rig">Redefinir mesa</string>
+    <string name="btn_next_loupes">Seguinte: Lupas de pupila 6x</string>
+    <string name="btn_next_frame_fit">Seguinte: Altura e ajuste</string>
+
+    <string name="label_far_pd_short">DP de longe</string>
+    <string name="label_near_pd_short">DP de perto</string>
+    <string name="label_od_mono">OD (Direito) mono</string>
+    <string name="label_os_mono">OS (Esquerdo) mono</string>
+
+    <string name="target_od">OD Direito</string>
+    <string name="target_bridge">Ponte</string>
+    <string name="target_os">OS Esquerdo</string>
+
+    <string name="btn_save_result">Salvar resultado</string>
+    <string name="btn_share_order">Compartilhar pedido</string>
+    <string name="share_order_chooser">Compartilhar pedido óptico OptiMill</string>
+
+    <string name="label_frame_pd">DP da armação (Decentração)</string>
+    <string name="verdict_ideal">Centro óptico ideal: decentração mínima da lente para esta armação.</string>
+    <string name="verdict_slight">Decentração leve: aceitável para lentes monofocais padrão.</string>
+    <string name="verdict_wide">Alerta de ponte larga: considere uma ponte ou largura de lente menor.</string>
+    <string name="verdict_tight">Alerta de ponte apertada: a DP da armação é menor que sua DP anatómica.</string>
+
+    <string name="label_lens_width_a">Largura da lente (A): %1$.0f mm</string>
+    <string name="label_bridge_dbl">Ponte (DBL): %1$.0f mm</string>
+    <string name="matrix_title">Matriz de comparação de armações ANSI</string>
+    <string name="btn_scan_rx">Escanear receita / haste</string>
+
+    <string name="vault_profiles_title">Perfis ópticos familiares</string>
+    <string name="btn_add_profile">Adicionar perfil</string>
+    <string name="vault_exports_title">Exportações e relatórios ópticos</string>
+    <string name="btn_export_pdf">PDF óptico</string>
+    <string name="btn_export_csv">Exportar CSV</string>
+    <string name="vault_history_title">Histórico de medições</string>
+    <string name="vault_history_empty">Nenhuma medição salva ainda. Salve uma leitura nas lupas duplas.</string>
+
+    <string name="pro_sheet_title">Laboratório OptiMill Pro</string>
+    <string name="pro_sheet_subtitle" formatted="false">A medição principal de DP e altura de segmento continua 100% gratuita offline. Atualize para cofres familiares, OCR de receitas com Gemini e PDFs para ópticas.</string>
+    <string name="pro_perk_rx_ocr">OCR de receita e carimbo de haste com Gemini 2.5 Flash</string>
+    <string name="pro_perk_family_vault">Perfis ópticos familiares ilimitados e sincronização na nuvem</string>
+    <string name="pro_perk_pdf_export">Folhas de verificação em PDF prontas para ópticas</string>
+    <string name="pro_perk_matrix_distance">Matriz de armações para múltiplos pares e predefinições de perto</string>
+    <string name="pro_pending_notice">Sua compra no Google Play está pendente de confirmação.</string>
+    <string name="plan_monthly_title">Passe de laboratório mensal</string>
+    <string name="plan_yearly_title">Passe de laboratório anual</string>
+    <string name="plan_lifetime_title">Desbloqueio Pro vitalício</string>
+    <string name="plan_best_value_badge" formatted="false">Melhor valor · Economize 48%</string>
+    <string name="btn_unlock_plan">Desbloquear</string>
+    <string name="btn_restore_purchases">Restaurar compras</string>
+
+    <string name="settings_title">Ajustes do laboratório</string>
+    <string name="settings_theme_label">Aparência</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="settings_dynamic_color">Cor dinâmica Material You</string>
+    <string name="settings_dynamic_color_desc">Usar paleta do papel de parede em vez do ciano clínico</string>
+    <string name="settings_reading_distance">Distância de leitura para DP de perto</string>
+    <string name="preset_distance_mm">%1$d mm</string>
+    <string name="settings_cloud_sync_title">Cofre óptico em nuvem opcional</string>
+    <string name="settings_cloud_local_only">Modo somente local ativo (nenhuma conta necessária)</string>
+    <string name="btn_google_signin_optional">Entrar com o Google</string>
+    <string name="btn_sync_now">Sincronizar cofre agora</string>
+    <string name="btn_sign_out">Sair</string>
+    <string name="settings_debug_pro_preview">Depurar / Testar pré-visualização Pro</string>
+    <string name="settings_debug_pro_preview_desc">Testar recursos Pro offline para verificação de controle de qualidade</string>
+
+    <string name="rx_sheet_title">Scanner de receita e hastes</string>
+    <string name="rx_sheet_desc">Analise receitas manuscritas ou marcações de hastes (ex. 52-18-140) com Gemini 2.5 Flash ou analisador offline.</string>
+    <string name="rx_input_label">Receita ou marcações da armação</string>
+    <string name="rx_input_placeholder">OD -2.00 -0.50 x088 OS -1.75 ADD +1.50 52-18-140</string>
+    <string name="btn_pick_rx_photo">Escolher foto da receita</string>
+    <string name="btn_parse_rx">Analisar receita</string>
+    <string name="btn_load_sample_rx">Carregar receita de exemplo</string>
+    <string name="rx_parsed_header">Parámetros analisados (%1$s)</string>
+
+    <string name="dialog_new_profile_title">Novo perfil óptico familiar</string>
+    <string name="dialog_profile_name_label">Nome</string>
+    <string name="dialog_profile_rel_label">Parentesco</string>
+    <string name="btn_save_profile">Criar perfil</string>
+    <string name="btn_cancel">Cancelar</string>
+
+    <string name="msg_measurement_saved">Medição óptica salva no perfil.</string>
+    <string name="msg_profile_created">Perfil óptico familiar criado.</string>
+    <string name="msg_keep_one_profile">Pelo menos um perfil deve permanecer no cofre.</string>
+    <string name="source_photo_picker">Seletor de fotos do Android</string>
+    <string name="source_camera_capture">Captura por câmera</string>
+    <string name="msg_photo_imported">Foto importada para a mesa de calibração.</string>
+    <string name="msg_photo_failed">Não foi possível decodificar a imagem selecionada.</string>
+    <string name="msg_rx_parsed">Receita e especificações da armação aplicadas.</string>
+    <string name="msg_cloud_connected">Conectado ao cofre em nuvem do OptiMill.</string>
+    <string name="msg_cloud_unavailable">Sincronização em nuvem indisponível offline.</string>
+    <string name="msg_cloud_synced_count">Sincronizados %1$d perfis com o cofre em nuvem.</string>
+</resources>

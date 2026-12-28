@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">遠近PD、単眼OD/OS、フレームボックスを測定。</string>
+    <string name="shortcut_calibrate">PD測定</string>
+    <string name="shortcut_frame_fit">フレームフィッティング</string>
+    <string name="shortcut_scan_rx">処方箋スキャン</string>
+
+    <string name="default_profile_name">メインプロファイル</string>
+    <string name="default_relationship">自分</string>
+    <string name="default_profile_notes">ISO/IEC 7810 ID-1カードで校正済み</string>
+    <string name="default_calibration_source">光学校正リグ</string>
+
+    <string name="badge_free">無料オフライン</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="cd_rx_scanner">処方箋・フレームスキャナーを開く</string>
+    <string name="cd_pro_upgrade">OptiMill Proプラン</string>
+    <string name="cd_settings">ラボ設定を開く</string>
+    <string name="cd_close">閉じる</string>
+    <string name="cd_delete_profile">プロファイルを削除</string>
+    <string name="cd_nudge_left">左へ微調整</string>
+    <string name="cd_nudge_right">右へ微調整</string>
+    <string name="cd_nudge_up">上へ微調整</string>
+    <string name="cd_nudge_down">下へ微調整</string>
+
+    <string name="step_calibrate">1. カードロック</string>
+    <string name="step_loupes">2. 6倍ルーペ</string>
+    <string name="step_frame_fit">3. フィット＆セグ</string>
+    <string name="step_vault">vault</string>
+
+    <string name="calibrate_heading">カード幅のパースペクティブロック</string>
+    <string name="calibrate_subtitle">シアンの縁を標準のISO/IEC 7810 ID-1カード（85.60 mm）に合わせてオフラインでサブミリ精度のスケールをロックします。</string>
+    <string name="hud_card_lock">ID-1ロック</string>
+    <string name="hud_far_pd">遠用PD</string>
+    <string name="hud_seg_height">アイポイント</string>
+
+    <string name="ref_id1_card">ID-1カード (85.60 mm)</string>
+    <string name="ref_coin">コイン (24.26 mm)</string>
+    <string name="ref_ruler_50">定規 (50.00 mm)</string>
+    <string name="label_tilt_deg">パースペクティブ傾斜: %1$.1f°</string>
+
+    <string name="btn_photo_picker">写真を選択</string>
+    <string name="btn_camera_capture">カメラ</string>
+    <string name="btn_reset_rig">リグをリセット</string>
+    <string name="btn_next_loupes">次へ: 6倍瞳孔ルーペ</string>
+    <string name="btn_next_frame_fit">次へ: アイポイントとフィット</string>
+
+    <string name="label_far_pd_short">遠用PD</string>
+    <string name="label_near_pd_short">近用PD</string>
+    <string name="label_od_mono">OD (右) 単眼</string>
+    <string name="label_os_mono">OS (左) 単眼</string>
+
+    <string name="target_od">OD 右眼</string>
+    <string name="target_bridge">ブリッジ</string>
+    <string name="target_os">OS 左眼</string>
+
+    <string name="btn_save_result">結果を保存</string>
+    <string name="btn_share_order">注文を共有</string>
+    <string name="share_order_chooser">OptiMill 光学注文の共有</string>
+
+    <string name="label_frame_pd">フレームPD (偏心)</string>
+    <string name="verdict_ideal">理想的な光学中心: このフレームのレンズ偏心が最小限です。</string>
+    <string name="verdict_slight">わずかな偏心: 標準的な単焦点レンズで許容範囲です。</string>
+    <string name="verdict_wide">ワイドブリッジ警告: より狭いブリッジまたはレンズ幅をご検討ください。</string>
+    <string name="verdict_tight">タイトブリッジ警告: フレームPDが解剖学的PDよりも狭いです。</string>
+
+    <string name="label_lens_width_a">レンズ幅 (A): %1$.0f mm</string>
+    <string name="label_bridge_dbl">ブリッジ (DBL): %1$.0f mm</string>
+    <string name="matrix_title">ANSIフレーム比較マトリックス</string>
+    <string name="btn_scan_rx">処方箋 / テンプル刻印スキャン</string>
+
+    <string name="vault_profiles_title">家族の光学プロファイル</string>
+    <string name="btn_add_profile">プロファイルを追加</string>
+    <string name="vault_exports_title">眼鏡士向けエクスポートとレポート</string>
+    <string name="btn_export_pdf">眼鏡士用PDF</string>
+    <string name="btn_export_csv">CSVエクスポート</string>
+    <string name="vault_history_title">測定履歴</string>
+    <string name="vault_history_empty">保存された測定値はありません。デュアルルーペから測定値を保存してください。</string>
+
+    <string name="pro_sheet_title">OptiMill Pro ラボ</string>
+    <string name="pro_sheet_subtitle" formatted="false">基本的なPDおよびアイポイント測定は100%オフラインで無料です。ファミリーVault、Gemini処方箋解析、ブランド付き眼鏡士PDFのためにProへアップグレード。</string>
+    <string name="pro_perk_rx_ocr">Gemini 2.5 Flash 処方箋・テンプル刻印OCR</string>
+    <string name="pro_perk_family_vault">無制限の家族用光学プロファイルとクラウド同期</string>
+    <string name="pro_perk_pdf_export">眼鏡士提出用の検証PDFシート</string>
+    <string name="pro_perk_matrix_distance">複数フレームマトリックスとカスタム近用プリセット</string>
+    <string name="pro_pending_notice">Google Playの購入の確認待ちです。</string>
+    <string name="plan_monthly_title">月額ラボパス</string>
+    <string name="plan_yearly_title">年間ラボパス</string>
+    <string name="plan_lifetime_title">無期限Proアンロック</string>
+    <string name="plan_best_value_badge" formatted="false">一番お得 · 48%OFF</string>
+    <string name="btn_unlock_plan">アンロック</string>
+    <string name="btn_restore_purchases">購入を復元</string>
+
+    <string name="settings_title">ラボ設定</string>
+    <string name="settings_theme_label">外観</string>
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_desc">臨床的なシアンの代わりに壁紙のパレットを使用</string>
+    <string name="settings_reading_distance">近用PD 読書距離</string>
+    <string name="preset_distance_mm">%1$d mm</string>
+    <string name="settings_cloud_sync_title">オプショナル クラウド光学Vault</string>
+    <string name="settings_cloud_local_only">ローカル専用モード有効 (アカウント不要)</string>
+    <string name="btn_google_signin_optional">Googleでサインイン</string>
+    <string name="btn_sync_now">今すぐVaultを同期</string>
+    <string name="btn_sign_out">サインアウト</string>
+    <string name="settings_debug_pro_preview">デバッグ / Proプレビューテスト</string>
+    <string name="settings_debug_pro_preview_desc">QA検証用にPro機能をオフラインでプレビュー</string>
+
+    <string name="rx_sheet_title">処方箋・テンプルアームスキャナー</string>
+    <string name="rx_sheet_desc">Gemini 2.5 Flashまたはオフラインパーサーを使用して、シワのある処方箋やテンプルのサイズ刻印（例：52-18-140）を解析します。</string>
+    <string name="rx_input_label">処方箋またはフレーム刻印</string>
+    <string name="rx_input_placeholder">OD -2.00 -0.50 x088 OS -1.75 ADD +1.50 52-18-140</string>
+    <string name="btn_pick_rx_photo">処方箋画像を選択</string>
+    <string name="btn_parse_rx">処方箋を解析</string>
+    <string name="btn_load_sample_rx">サンプル処方箋を読み込む</string>
+    <string name="rx_parsed_header">解析されたパラメータ (%1$s)</string>
+
+    <string name="dialog_new_profile_title">新しい家族の光学プロファイル</string>
+    <string name="dialog_profile_name_label">名前</string>
+    <string name="dialog_profile_rel_label">続柄</string>
+    <string name="btn_save_profile">プロファイル作成</string>
+    <string name="btn_cancel">キャンセル</string>
+
+    <string name="msg_measurement_saved">光学測定値がプロファイルに保存されました。</string>
+    <string name="msg_profile_created">家族の光学プロファイルが作成されました。</string>
+    <string name="msg_keep_one_profile">Vaultには少なくとも1つのプロファイルを残す必要があります。</string>
+    <string name="source_photo_picker">Androidフォトピッカー</string>
+    <string name="source_camera_capture">カメラ撮影</string>
+    <string name="msg_photo_imported">写真が校正リグにインポートされました。</string>
+    <string name="msg_photo_failed">選択した画像をデコードできませんでした。</string>
+    <string name="msg_rx_parsed">処方箋とフレームの仕様が適用されました。</string>
+    <string name="msg_cloud_connected">OptiMillクラウドVaultに接続されました。</string>
+    <string name="msg_cloud_unavailable">オフラインではクラウド同期を利用できません。</string>
+    <string name="msg_cloud_synced_count">%1$d件のプロファイルをクラウドVaultに同期しました。</string>
+</resources>

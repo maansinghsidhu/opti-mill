@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">OptiMill</string>
+    <string name="widget_description">PD Jauh/Dekat terbaru, monokular OD/OS, dan kotak bingkai tersimpan.</string>
+    <string name="shortcut_calibrate">Ukur PD</string>
+    <string name="shortcut_frame_fit">Cek Pas Bingkai</string>
+    <string name="shortcut_scan_rx">Pindai Resep Rx</string>
+
+    <string name="default_profile_name">Profil Utama</string>
+    <string name="default_relationship">Sendiri</string>
+    <string name="default_profile_notes">Dikalibrasi dengan kartu ISO/IEC 7810 ID-1</string>
+    <string name="default_calibration_source">Rig Kalibrasi Optik</string>
+
+    <string name="badge_free">Gratis Offline</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="cd_rx_scanner">Buka Pemindai Rx &amp; Bingkai</string>
+    <string name="cd_pro_upgrade">Paket OptiMill Pro</string>
+    <string name="cd_settings">Buka Pengaturan Lab</string>
+    <string name="cd_close">Tutup</string>
+    <string name="cd_delete_profile">Hapus Profil</string>
+    <string name="cd_nudge_left">Geser Kiri</string>
+    <string name="cd_nudge_right">Geser Kanan</string>
+    <string name="cd_nudge_up">Geser Atas</string>
+    <string name="cd_nudge_down">Geser Bawah</string>
+
+    <string name="step_calibrate">1. Kunci Kartu</string>
+    <string name="step_loupes">2. Lup 6x</string>
+    <string name="step_frame_fit">3. Pas &amp; Seg</string>
+    <string name="step_vault">Khasanah</string>
+
+    <string name="calibrate_heading">Kunci Perspektif Lebar Kartu</string>
+    <string name="calibrate_subtitle">Sejajarkan tepi sian dengan kartu standar 85,60 mm untuk mengunci skala sub-milimeter secara offline.</string>
+    <string name="hud_card_lock">Kunci ID-1</string>
+    <string name="hud_far_pd">PD Jauh</string>
+    <string name="hud_seg_height">Tinggi Seg</string>
+
+    <string name="ref_id1_card">Kartu ID-1 (85,60 mm)</string>
+    <string name="ref_coin">Koin (24,26 mm)</string>
+    <string name="ref_ruler_50">Penggaris (50,00 mm)</string>
+    <string name="label_tilt_deg">Kemiringan Perspektif: %1$.1f°</string>
+
+    <string name="btn_photo_picker">Pilih Foto</string>
+    <string name="btn_camera_capture">Kamera</string>
+    <string name="btn_reset_rig">Setel Ulang Rig</string>
+    <string name="btn_next_loupes">Berikutnya: Lup Pupil 6x</string>
+    <string name="btn_next_frame_fit">Berikutnya: Tinggi Seg &amp; Pas</string>
+
+    <string name="label_far_pd_short">PD Jauh</string>
+    <string name="label_near_pd_short">PD Dekat</string>
+    <string name="label_od_mono">Mono OD (Kanan)</string>
+    <string name="label_os_mono">Mono OS (Kiri)</string>
+
+    <string name="target_od">OD Kanan</string>
+    <string name="target_bridge">Batang Hidung</string>
+    <string name="target_os">OS Kiri</string>
+
+    <string name="btn_save_result">Simpan Hasil</string>
+    <string name="btn_share_order">Bagikan Pesanan</string>
+    <string name="share_order_chooser">Bagikan Pesanan Optik OptiMill</string>
+
+    <string name="label_frame_pd">PD Bingkai (Desentrasi)</string>
+    <string name="verdict_ideal">Pusat Optik Ideal: desentrasi lensa minimal untuk bingkai ini.</string>
+    <string name="verdict_slight">Desentrasi Ringan: dapat diterima untuk lensa vision tunggal standar.</string>
+    <string name="verdict_wide">Peringatan Batang Lebar: pertimbangkan jembatan atau lebar lensa yang lebih sempit.</string>
+    <string name="verdict_tight">Peringatan Batang Sempit: PD bingkai lebih sempit dari PD anatomis Anda.</string>
+
+    <string name="label_lens_width_a">Lebar Lensa (A): %1$.0f mm</string>
+    <string name="label_bridge_dbl">Batang Hidung (DBL): %1$.0f mm</string>
+    <string name="matrix_title">Matriks Perbandingan Bingkai ANSI</string>
+    <string name="btn_scan_rx">Pindai Rx / Tangkai</string>
+
+    <string name="vault_profiles_title">Profil Optik Keluarga</string>
+    <string name="btn_add_profile">Tambah Profil</string>
+    <string name="vault_exports_title">Ekspor &amp; Laporan Optisien</string>
+    <string name="btn_export_pdf">PDF Optisien</string>
+    <string name="btn_export_csv">Ekspor CSV</string>
+    <string name="vault_history_title">Riwayat Pengukuran</string>
+    <string name="vault_history_empty">Belum ada pengukuran tersimpan. Simpan bacaan dari Lup Ganda.</string>
+
+    <string name="pro_sheet_title">Lab Pro OptiMill</string>
+    <string name="pro_sheet_subtitle" formatted="false">Pengukuran inti PD dan tinggi seg tetap 100% gratis offline. Tingkatkan untuk khazanah keluarga, parsing Rx Gemini, dan PDF optisien bermerek.</string>
+    <string name="pro_perk_rx_ocr">OCR Resep Rx &amp; cap tangkai Gemini 2.5 Flash</string>
+    <string name="pro_perk_family_vault">Profil optik keluarga tak terbatas &amp; Sinkronisasi Cloud</string>
+    <string name="pro_perk_pdf_export">Lembar verifikasi PDF siap-optisien bermerek</string>
+    <string name="pro_perk_matrix_distance">Matriks bingkai multi-pasang &amp; prasetel dekat kustom</string>
+    <string name="pro_pending_notice">Pembelian Play Anda sedang menunggu konfirmasi.</string>
+    <string name="plan_monthly_title">Tiket Lab Bulanan</string>
+    <string name="plan_yearly_title">Tiket Lab Tahunan</string>
+    <string name="plan_lifetime_title">Buka Kunci Pro Seumur Hidup</string>
+    <string name="plan_best_value_badge" formatted="false">Nilai Terbaik · Hemat 48%</string>
+    <string name="btn_unlock_plan">Buka Kunci</string>
+    <string name="btn_restore_purchases">Pulihkan Pembelian</string>
+
+    <string name="settings_title">Pengaturan Lab</string>
+    <string name="settings_theme_label">Tampilan</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_dynamic_color_desc">Gunakan palet wallpaper alih-alih sian klinis</string>
+    <string name="settings_reading_distance">Jarak Baca PD Dekat</string>
+    <string name="preset_distance_mm">%1$d mm</string>
+    <string name="settings_cloud_sync_title">Khasanah Optik Cloud Opsional</string>
+    <string name="settings_cloud_local_only">Mode khusus-lokal aktif (tanpa akun diperlukan)</string>
+    <string name="btn_google_signin_optional">Masuk dengan Google</string>
+    <string name="btn_sync_now">Sinkronkan Khasanah Sekarang</string>
+    <string name="btn_sign_out">Keluar</string>
+    <string name="settings_debug_pro_preview">Uji Debug / Pratinjau Pro</string>
+    <string name="settings_debug_pro_preview_desc">Pratinjau fitur Pro secara offline untuk verifikasi QA</string>
+
+    <string name="rx_sheet_title">Pemindai Rx &amp; Tangkai Bingkai</string>
+    <string name="rx_sheet_desc">Parse resep optik kusut atau tanda kotak tangkai (mis. 52-18-140) dengan Gemini 2.5 Flash atau parser offline.</string>
+    <string name="rx_input_label">Resep atau Tanda Bingkai</string>
+    <string name="rx_input_placeholder">OD -2.00 -0.50 x088 OS -1.75 ADD +1.50 52-18-140</string>
+    <string name="btn_pick_rx_photo">Pilih Foto Rx</string>
+    <string name="btn_parse_rx">Parse Rx</string>
+    <string name="btn_load_sample_rx">Muat Sampel Resep Rx</string>
+    <string name="rx_parsed_header">Parameter Terurai (%1$s)</string>
+
+    <string name="dialog_new_profile_title">Profil Optik Keluarga Baru</string>
+    <string name="dialog_profile_name_label">Nama</string>
+    <string name="dialog_profile_rel_label">Hubungan</string>
+    <string name="btn_save_profile">Buat Profil</string>
+    <string name="btn_cancel">Batal</string>
+
+    <string name="msg_measurement_saved">Pengukuran optik disimpan ke profil.</string>
+    <string name="msg_profile_created">Profil optik keluarga dibuat.</string>
+    <string name="msg_keep_one_profile">Setidaknya satu profil harus tersisa di khasanah.</string>
+    <string name="source_photo_picker">Pemilih Foto Android</string>
+    <string name="source_camera_capture">Tangkapan Kamera</string>
+    <string name="msg_photo_imported">Foto diimpor ke Rig Kalibrasi.</string>
+    <string name="msg_photo_failed">Tidak dapat mendekode gambar yang dipilih.</string>
+    <string name="msg_rx_parsed">Resep &amp; spesifikasi bingkai diterapkan.</string>
+    <string name="msg_cloud_connected">Terhubung ke Khasanah Cloud OptiMill.</string>
+    <string name="msg_cloud_unavailable">Sinkronisasi cloud tidak tersedia secara offline.</string>
+    <string name="msg_cloud_synced_count">Menyinkronkan %1$d profil ke Khasanah Cloud.</string>
+</resources>

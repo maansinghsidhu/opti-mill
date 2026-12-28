@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Ultima PD lontano/vicino, OD/OS monoculare e box montatura salvato.</string>
+    <string name="shortcut_calibrate">Misura PD</string>
+    <string name="shortcut_frame_fit">Controllo montatura</string>
+    <string name="shortcut_scan_rx">Scansiona prescrizione</string>
+
+    <string name="default_profile_name">Profilo principale</string>
+    <string name="default_relationship">Personale</string>
+    <string name="default_profile_notes">Calibrato con carta ISO/IEC 7810 ID-1</string>
+    <string name="default_calibration_source">Banco di calibrazione ottica</string>
+
+    <string name="badge_free">Gratuito offline</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="cd_rx_scanner">Apri scanner prescrizione e montatura</string>
+    <string name="cd_pro_upgrade">Piani OptiMill Pro</string>
+    <string name="cd_settings">Apri impostazioni laboratorio</string>
+    <string name="cd_close">Chiudi</string>
+    <string name="cd_delete_profile">Elimina profilo</string>
+    <string name="cd_nudge_left">Sposta a sinistra</string>
+    <string name="cd_nudge_right">Sposta a destra</string>
+    <string name="cd_nudge_up">Sposta in alto</string>
+    <string name="cd_nudge_down">Sposta in basso</string>
+
+    <string name="step_calibrate">1. Blocco carta</string>
+    <string name="step_loupes">2. Lenti 6x</string>
+    <string name="step_frame_fit">3. Calzata e altezza</string>
+    <string name="step_vault">Vault</string>
+
+    <string name="calibrate_heading">Blocco prospettico larghezza carta</string>
+    <string name="calibrate_subtitle">Allinea i bordi ciano con qualsiasi carta standard ISO/IEC 7810 ID-1 da 85,60 mm per bloccare la scala sottomillimetrica offline.</string>
+    <string name="hud_card_lock">Blocco ID-1</string>
+    <string name="hud_far_pd">PD lontano</string>
+    <string name="hud_seg_height">Altezza seg.</string>
+
+    <string name="ref_id1_card">Carta ID-1 (85,60 mm)</string>
+    <string name="ref_coin">Moneta (24,26 mm)</string>
+    <string name="ref_ruler_50">Righello (50,00 mm)</string>
+    <string name="label_tilt_deg">Inclinazione prospettica: %1$.1f°</string>
+
+    <string name="btn_photo_picker">Scegli foto</string>
+    <string name="btn_camera_capture">Fotocamera</string>
+    <string name="btn_reset_rig">Ripristina banco</string>
+    <string name="btn_next_loupes">Avanti: Lenti pupillari 6x</string>
+    <string name="btn_next_frame_fit">Avanti: Altezza seg. e calzata</string>
+
+    <string name="label_far_pd_short">PD lontano</string>
+    <string name="label_near_pd_short">PD vicino</string>
+    <string name="label_od_mono">OD (Destro) Mono</string>
+    <string name="label_os_mono">OS (Sinistro) Mono</string>
+
+    <string name="target_od">OD Destro</string>
+    <string name="target_bridge">Ponte</string>
+    <string name="target_os">OS Sinistro</string>
+
+    <string name="btn_save_result">Salva risultato</string>
+    <string name="btn_share_order">Condividi ordine</string>
+    <string name="share_order_chooser">Condividi ordine ottico OptiMill</string>
+
+    <string name="label_frame_pd">PD montatura (Decentramento)</string>
+    <string name="verdict_ideal">Centro ottico ideale: minimo decentramento della lente per questa montatura.</string>
+    <string name="verdict_slight">Leggero decentramento: accettabile per lenti monofocali standard.</string>
+    <string name="verdict_wide">Avviso ponte largo: considera un ponte o una larghezza lente inferiore.</string>
+    <string name="verdict_tight">Avviso ponte stretto: la PD della montatura è inferiore alla tua PD anatomica.</string>
+
+    <string name="label_lens_width_a">Larghezza lente (A): %1$.0f mm</string>
+    <string name="label_bridge_dbl">Ponte (DBL): %1$.0f mm</string>
+    <string name="matrix_title">Matrice di confronto montature ANSI</string>
+    <string name="btn_scan_rx">Scansiona prescrizione / asta</string>
+
+    <string name="vault_profiles_title">Profili ottici familiari</string>
+    <string name="btn_add_profile">Aggiungi profilo</string>
+    <string name="vault_exports_title">Esportazioni e report ottico</string>
+    <string name="btn_export_pdf">PDF ottico</string>
+    <string name="btn_export_csv">Esporta CSV</string>
+    <string name="vault_history_title">Cronologia misurazioni</string>
+    <string name="vault_history_empty">Nessuna misurazione salvata. Salva una lettura dalle lenti 6x.</string>
+
+    <string name="pro_sheet_title">OptiMill Pro Lab</string>
+    <string name="pro_sheet_subtitle" formatted="false">La misurazione della PD e dell\'altezza segmenti rimane gratuita al 100% offline. Passa a Pro per archivi familiari, parsing Rx con Gemini e PDF ottici brandizzati.</string>
+    <string name="pro_perk_rx_ocr">OCR prescrizioni e timbri asta con Gemini 2.5 Flash</string>
+    <string name="pro_perk_family_vault">Profili ottici familiari illimitati e Cloud Sync</string>
+    <string name="pro_perk_pdf_export">Schede di verifica ottica pronte per l\'ottico in PDF</string>
+    <string name="pro_perk_matrix_distance">Matrice montature multi-paio e preset di lettura personalizzati</string>
+    <string name="pro_pending_notice">Il tuo acquisto Google Play è in attesa di conferma.</string>
+    <string name="plan_monthly_title">Pass laboratorio mensile</string>
+    <string name="plan_yearly_title">Pass laboratorio annuale</string>
+    <string name="plan_lifetime_title">Sblocco Pro a vita</string>
+    <string name="plan_best_value_badge" formatted="false">Miglior valore · Risparmia 48%</string>
+    <string name="btn_unlock_plan">Sblocca</string>
+    <string name="btn_restore_purchases">Ripristina acquisti</string>
+
+    <string name="settings_title">Impostazioni laboratorio</string>
+    <string name="settings_theme_label">Aspetto</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Chiaro</string>
+    <string name="theme_dark">Scuro</string>
+    <string name="settings_dynamic_color">Colore dinamico Material You</string>
+    <string name="settings_dynamic_color_desc">Usa la palette dello sfondo anziché il ciano clinico</string>
+    <string name="settings_reading_distance">Distanza di lettura PD vicino</string>
+    <string name="preset_distance_mm">%1$d mm</string>
+    <string name="settings_cloud_sync_title">Vault ottico cloud opzionale</string>
+    <string name="settings_cloud_local_only">Modalità solo locale attiva (nessun account richiesto)</string>
+    <string name="btn_google_signin_optional">Accedi con Google</string>
+    <string name="btn_sync_now">Sincronizza vault ora</string>
+    <string name="btn_sign_out">Esci</string>
+    <string name="settings_debug_pro_preview">Debug / Test anteprima Pro</string>
+    <string name="settings_debug_pro_preview_desc">Anteprima funzioni Pro offline per verifica QA</string>
+
+    <string name="rx_sheet_title">Scanner prescrizione e asta montatura</string>
+    <string name="rx_sheet_desc">Analizza prescrizioni stropicciate o codici sulle aste (es. 52-18-140) con Gemini 2.5 Flash o parser offline.</string>
+    <string name="rx_input_label">Prescrizione o codici montatura</string>
+    <string name="rx_input_placeholder">OD -2.00 -0.50 x088 OS -1.75 ADD +1.50 52-18-140</string>
+    <string name="btn_pick_rx_photo">Scegli foto prescrizione</string>
+    <string name="btn_parse_rx">Analizza prescrizione</string>
+    <string name="btn_load_sample_rx">Carica prescrizione di esempio</string>
+    <string name="rx_parsed_header">Parametri analizzati (%1$s)</string>
+
+    <string name="dialog_new_profile_title">Nuovo profilo ottico familiare</string>
+    <string name="dialog_profile_name_label">Nome</string>
+    <string name="dialog_profile_rel_label">Relazione</string>
+    <string name="btn_save_profile">Crea profilo</string>
+    <string name="btn_cancel">Annulla</string>
+
+    <string name="msg_measurement_saved">Misurazione ottica salvata nel profilo.</string>
+    <string name="msg_profile_created">Profilo ottico familiare creato.</string>
+    <string name="msg_keep_one_profile">Deve rimanere almeno un profilo nel vault.</string>
+    <string name="source_photo_picker">Selettore foto Android</string>
+    <string name="source_camera_capture">Acquisizione fotocamera</string>
+    <string name="msg_photo_imported">Foto importata nel banco di calibrazione.</string>
+    <string name="msg_photo_failed">Impossibile decodificare l\'immagine selezionata.</string>
+    <string name="msg_rx_parsed">Prescrizione e specifiche montatura applicate.</string>
+    <string name="msg_cloud_connected">Connesso al cloud vault OptiMill.</string>
+    <string name="msg_cloud_unavailable">Sincronizzazione cloud non disponibile offline.</string>
+    <string name="msg_cloud_synced_count">Sincronizzati %1$d profili nel cloud vault.</string>
+</resources>

@@ -1,0 +1,13 @@
+OptiMill ist ein Offline-Werkzeug zur Messung von Pupillendistanz (PD), Gleitsicht-Segmenthöhe und ANSI-Fassungssitz mit klinischer Präzision.
+
+HAUPTMERKMALE (100 % OFFLINE, KEIN KONTO, KEINE WERBUNG):
+- Kartenbreiten-Perspektivsperre: Kalibrieren Sie den Submillimeter-Maßstab anhand jeder ISO/IEC 7810 ID-1 Karte (85.60 mm) oder Münze.
+- 6x vergrößernde Pupillenlupen: Richten Sie korneale Reflexe (RE/LI) und den Nasensteg präzise über Fadenkreuze aus.
+- Ferne, Nahe & monokulare PD: Ermitteln Sie binokulare Fern-PD, Naheinstellung und monokulare Werte gleichzeitig.
+- Segmenthöhe & Fassungssitz: Prüfen Sie Bifokal-/Gleitsichthöhen und ANSI-Fassungsboxen.
+- Android-Fotoauswahl & lokaler Tresor: Importieren Sie Fotos datenschutzfreundlich und teilen Sie optische Bestellungen.
+
+OPTIMILL PRO FUNKTIONEN:
+- Gemini 2.5 Flash Rezept- & Brillenbügel-OCR: Automatische Texterkennung für Brillenpässe.
+- Unbegrenzte Familien-Optikprofile & Cloud-Synchronisierung.
+- Optikerfertige PDF-Verifikationsbögen und Mehrbrillen-Vergleichsmatrix.

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">测量远近瞳距（PD）、单眼 OD/OS 以及已保存的镜架框。窗口小部件。</string>
+    <string name="shortcut_calibrate">测量瞳距</string>
+    <string name="shortcut_frame_fit">镜架适配检查</string>
+    <string name="shortcut_scan_rx">扫描处方笺</string>
+
+    <string name="default_profile_name">主档案</string>
+    <string name="default_relationship">本人</string>
+    <string name="default_profile_notes">使用 ISO/IEC 7810 ID-1 卡片校准</string>
+    <string name="default_calibration_source">光学校准台</string>
+
+    <string name="badge_free">离线免费</string>
+    <string name="badge_pro">Pro 版</string>
+
+    <string name="cd_rx_scanner">打开处方与镜架扫描器</string>
+    <string name="cd_pro_upgrade">OptiMill Pro 方案</string>
+    <string name="cd_settings">打开实验室设置</string>
+    <string name="cd_close">关闭</string>
+    <string name="cd_delete_profile">删除档案</string>
+    <string name="cd_nudge_left">向左微调</string>
+    <string name="cd_nudge_right">向右微调</string>
+    <string name="cd_nudge_up">向上微调</string>
+    <string name="cd_nudge_down">向下微调</string>
+
+    <string name="step_calibrate">1. 卡片锁定</string>
+    <string name="step_loupes">2. 6倍放大镜</string>
+    <string name="step_frame_fit">3. 适配与配镜高度</string>
+    <string name="step_vault">档案库</string>
+
+    <string name="calibrate_heading">卡片宽度透视锁定</string>
+    <string name="calibrate_subtitle">将青色边缘对准任意标准 ISO/IEC 7810 ID-1 卡片（85.60 毫米），即可在离线状态下锁定亚毫米级比例。</string>
+    <string name="hud_card_lock">ID-1 锁定</string>
+    <string name="hud_far_pd">远用瞳距</string>
+    <string name="hud_seg_height">配镜高度</string>
+
+    <string name="ref_id1_card">ID-1 卡片 (85.60 毫米)</string>
+    <string name="ref_coin">硬币 (24.26 毫米)</string>
+    <string name="ref_ruler_50">直尺 (50.00 毫米)</string>
+    <string name="label_tilt_deg">透视倾斜: %1$.1f°</string>
+
+    <string name="btn_photo_picker">选择照片</string>
+    <string name="btn_camera_capture">相机拍摄</string>
+    <string name="btn_reset_rig">重置校准台</string>
+    <string name="btn_next_loupes">下一步：6倍瞳孔放大镜</string>
+    <string name="btn_next_frame_fit">下一步：配镜高度与适配</string>
+
+    <string name="label_far_pd_short">远用瞳距</string>
+    <string name="label_near_pd_short">近用瞳距</string>
+    <string name="label_od_mono">右眼 (OD) 单眼</string>
+    <string name="label_os_mono">左眼 (OS) 单眼</string>
+
+    <string name="target_od">右眼 OD</string>
+    <string name="target_bridge">鼻梁</string>
+    <string name="target_os">左眼 OS</string>
+
+    <string name="btn_save_result">保存结果</string>
+    <string name="btn_share_order">分享订单</string>
+    <string name="share_order_chooser">分享 OptiMill 光学订单</string>
+
+    <string name="label_frame_pd">镜架瞳距 (移心)</string>
+    <string name="verdict_ideal">理想光学中心：此镜架的镜片移心量最小。</string>
+    <string name="verdict_slight">轻微移心：标准单光镜片可接受。</string>
+    <string name="verdict_wide">宽鼻梁警报：建议使用更窄的鼻梁或镜片宽度。</string>
+    <string name="verdict_tight">窄鼻梁警报：镜架瞳距窄于您的解剖学瞳距。</string>
+
+    <string name="label_lens_width_a">镜片宽度 (A): %1$.0f 毫米</string>
+    <string name="label_bridge_dbl">鼻梁宽度 (DBL): %1$.0f 毫米</string>
+    <string name="matrix_title">ANSI 镜架对比矩阵</string>
+    <string name="btn_scan_rx">扫描处方 / 镜腿标记</string>
+
+    <string name="vault_profiles_title">家庭光学档案</string>
+    <string name="btn_add_profile">添加档案</string>
+    <string name="vault_exports_title">配镜师导出与报告</string>
+    <string name="btn_export_pdf">配镜师 PDF</string>
+    <string name="btn_export_csv">导出 CSV</string>
+    <string name="vault_history_title">测量时间线</string>
+    <string name="vault_history_empty">尚无保存的测量记录。请从双倍放大镜中保存读数。</string>
+
+    <string name="pro_sheet_title">OptiMill Pro 实验室</string>
+    <string name="pro_sheet_subtitle" formatted="false">核心瞳距与配镜高度测量 100% 离线免费。升级 Pro 可享家庭档案库、Gemini 处方解析以及品牌配镜师 PDF 验证单。</string>
+    <string name="pro_perk_rx_ocr">Gemini 2.5 Flash 处方单与镜腿钢印 OCR</string>
+    <string name="pro_perk_family_vault">无限家庭光学档案与云端同步</string>
+    <string name="pro_perk_pdf_export">配镜师专属验证 PDF 报告</string>
+    <string name="pro_perk_matrix_distance">多副镜架矩阵与自定义近用预设</string>
+    <string name="pro_pending_notice">您的 Google Play 购买正在等待确认。</string>
+    <string name="plan_monthly_title">月度实验室通行证</string>
+    <string name="plan_yearly_title">年度实验室通行证</string>
+    <string name="plan_lifetime_title">终身 Pro 解锁</string>
+    <string name="plan_best_value_badge" formatted="false">超值首选 · 节省 48%</string>
+    <string name="btn_unlock_plan">解锁</string>
+    <string name="btn_restore_purchases">恢复购买</string>
+
+    <string name="settings_title">实验室设置</string>
+    <string name="settings_theme_label">外观主题</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="settings_dynamic_color">Material You 动态色彩</string>
+    <string name="settings_dynamic_color_desc">使用壁纸色调替代临床青色</string>
+    <string name="settings_reading_distance">近用瞳距阅读距离</string>
+    <string name="preset_distance_mm">%1$d 毫米</string>
+    <string name="settings_cloud_sync_title">可选云端光学档案库</string>
+    <string name="settings_cloud_local_only">仅本地模式已激活（无需账号）</string>
+    <string name="btn_google_signin_optional">使用 Google 账号登录</string>
+    <string name="btn_sync_now">立即同步档案库</string>
+    <string name="btn_sign_out">退出登录</string>
+    <string name="settings_debug_pro_preview">调试 / 测试 Pro 预览</string>
+    <string name="settings_debug_pro_preview_desc">离线预览 Pro 功能以进行 QA 验证</string>
+
+    <string name="rx_sheet_title">处方与镜腿扫描器</string>
+    <string name="rx_sheet_desc">使用 Gemini 2.5 Flash 或离线解析器解析褶皱的配镜师处方单或镜腿尺寸标记（例如 52-18-140）。</string>
+    <string name="rx_input_label">处方或镜架标记</string>
+    <string name="rx_input_placeholder">OD -2.00 -0.50 x088 OS -1.75 ADD +1.50 52-18-140</string>
+    <string name="btn_pick_rx_photo">选择处方照片</string>
+    <string name="btn_parse_rx">解析处方</string>
+    <string name="btn_load_sample_rx">加载示例处方单</string>
+    <string name="rx_parsed_header">已解析参数 (%1$s)</string>
+
+    <string name="dialog_new_profile_title">新建家庭光学档案</string>
+    <string name="dialog_profile_name_label">姓名</string>
+    <string name="dialog_profile_rel_label">关系</string>
+    <string name="btn_save_profile">创建档案</string>
+    <string name="btn_cancel">取消</string>
+
+    <string name="msg_measurement_saved">光学测量结果已保存至档案。</string>
+    <string name="msg_profile_created">已创建家庭光学档案。</string>
+    <string name="msg_keep_one_profile">档案库中必须至少保留一个档案。</string>
+    <string name="source_photo_picker">Android 照片选择器</string>
+    <string name="source_camera_capture">相机拍摄</string>
+    <string name="msg_photo_imported">照片已导入校准台。</string>
+    <string name="msg_photo_failed">无法解码所选图像。</string>
+    <string name="msg_rx_parsed">处方及镜架规格已应用。</string>
+    <string name="msg_cloud_connected">已连接至 OptiMill 云端档案库。</string>
+    <string name="msg_cloud_unavailable">离线状态下无法进行云端同步。</string>
+    <string name="msg_cloud_synced_count">已将 %1$d 个档案同步至云端档案库。</string>
+</resources>

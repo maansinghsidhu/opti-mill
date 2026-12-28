@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">OptiMill</string>
+    <string name="widget_description">Latest Far/Near PD, monocular OD/OS, and saved frame box.</string>
+    <string name="shortcut_calibrate">Measure PD</string>
+    <string name="shortcut_frame_fit">Frame Fit Check</string>
+    <string name="shortcut_scan_rx">Scan Rx Slip</string>
+
+    <string name="default_profile_name">Primary Profile</string>
+    <string name="default_relationship">Self</string>
+    <string name="default_profile_notes">Calibrated with ISO/IEC 7810 ID-1 card</string>
+    <string name="default_calibration_source">Optical Calibration Rig</string>
+
+    <string name="badge_free">Free Offline</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="cd_rx_scanner">Open Rx and Frame Scanner</string>
+    <string name="cd_pro_upgrade">OptiMill Pro Plans</string>
+    <string name="cd_settings">Open Lab Settings</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_delete_profile">Delete Profile</string>
+    <string name="cd_nudge_left">Nudge Left</string>
+    <string name="cd_nudge_right">Nudge Right</string>
+    <string name="cd_nudge_up">Nudge Up</string>
+    <string name="cd_nudge_down">Nudge Down</string>
+
+    <string name="step_calibrate">1. Card Lock</string>
+    <string name="step_loupes">2. 6x Loupes</string>
+    <string name="step_frame_fit">3. Fit &amp; Seg</string>
+    <string name="step_vault">Vault</string>
+
+    <string name="calibrate_heading">Card-Width Perspective Lock</string>
+    <string name="calibrate_subtitle">Align the cyan edges with any standard 85.60 mm card to lock sub-millimeter scale offline.</string>
+    <string name="hud_card_lock">ID-1 Lock</string>
+    <string name="hud_far_pd">Far PD</string>
+    <string name="hud_seg_height">Seg Height</string>
+
+    <string name="ref_id1_card">ID-1 Card (85.60 mm)</string>
+    <string name="ref_coin">Coin (24.26 mm)</string>
+    <string name="ref_ruler_50">Ruler (50.00 mm)</string>
+    <string name="label_tilt_deg">Perspective Tilt: %1$.1f°</string>
+
+    <string name="btn_photo_picker">Pick Photo</string>
+    <string name="btn_camera_capture">Camera</string>
+    <string name="btn_reset_rig">Reset Rig</string>
+    <string name="btn_next_loupes">Next: 6x Pupil Loupes</string>
+    <string name="btn_next_frame_fit">Next: Seg Height &amp; Fit</string>
+
+    <string name="label_far_pd_short">Far PD</string>
+    <string name="label_near_pd_short">Near PD</string>
+    <string name="label_od_mono">OD (Right) Mono</string>
+    <string name="label_os_mono">OS (Left) Mono</string>
+
+    <string name="target_od">OD Right</string>
+    <string name="target_bridge">Bridge</string>
+    <string name="target_os">OS Left</string>
+
+    <string name="btn_save_result">Save Result</string>
+    <string name="btn_share_order">Share Order</string>
+    <string name="share_order_chooser">Share OptiMill Optical Order</string>
+
+    <string name="label_frame_pd">Frame PD (Decentration)</string>
+    <string name="verdict_ideal">Ideal Optical Center: minimal lens decentration for this frame.</string>
+    <string name="verdict_slight">Slight Decentration: acceptable for standard single-vision lenses.</string>
+    <string name="verdict_wide">Wide Bridge Alert: consider a narrower bridge or lens width.</string>
+    <string name="verdict_tight">Tight Bridge Alert: frame PD is narrower than your anatomical PD.</string>
+
+    <string name="label_lens_width_a">Lens Width (A): %1$.0f mm</string>
+    <string name="label_bridge_dbl">Bridge (DBL): %1$.0f mm</string>
+    <string name="matrix_title">ANSI Frame Comparison Matrix</string>
+    <string name="btn_scan_rx">Scan Rx / Temple</string>
+
+    <string name="vault_profiles_title">Family Optical Profiles</string>
+    <string name="btn_add_profile">Add Profile</string>
+    <string name="vault_exports_title">Optician Exports &amp; Reports</string>
+    <string name="btn_export_pdf">Optician PDF</string>
+    <string name="btn_export_csv">CSV Export</string>
+    <string name="vault_history_title">Measurement Timeline</string>
+    <string name="vault_history_empty">No saved measurements yet. Save a reading from Dual Loupes.</string>
+
+    <string name="pro_sheet_title">OptiMill Pro Lab</string>
+    <string name="pro_sheet_subtitle" formatted="false">Core PD and segment-height measurement stays 100% free offline. Upgrade for family vaults, Gemini Rx parsing, and branded optician PDFs.</string>
+    <string name="pro_perk_rx_ocr">Gemini 2.5 Flash Rx slip &amp; temple stamp OCR</string>
+    <string name="pro_perk_family_vault">Unlimited family optical profiles &amp; Cloud Sync</string>
+    <string name="pro_perk_pdf_export">Branded optician-ready PDF verification sheets</string>
+    <string name="pro_perk_matrix_distance">Multi-pair frame matrix &amp; custom near presets</string>
+    <string name="pro_pending_notice">Your Play purchase is pending confirmation.</string>
+    <string name="plan_monthly_title">Monthly Lab Pass</string>
+    <string name="plan_yearly_title">Annual Lab Pass</string>
+    <string name="plan_lifetime_title">Lifetime Pro Unlock</string>
+    <string name="plan_best_value_badge" formatted="false">Best Value · Save 48%</string>
+    <string name="btn_unlock_plan">Unlock</string>
+    <string name="btn_restore_purchases">Restore Purchases</string>
+
+    <string name="settings_title">Lab Settings</string>
+    <string name="settings_theme_label">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_dynamic_color_desc">Use wallpaper palette instead of clinical cyan</string>
+    <string name="settings_reading_distance">Near PD Reading Distance</string>
+    <string name="preset_distance_mm">%1$d mm</string>
+    <string name="settings_cloud_sync_title">Optional Cloud Optical Vault</string>
+    <string name="settings_cloud_local_only">Local-only mode active (zero account required)</string>
+    <string name="btn_google_signin_optional">Sign in with Google</string>
+    <string name="btn_sync_now">Sync Vault Now</string>
+    <string name="btn_sign_out">Sign Out</string>
+    <string name="settings_debug_pro_preview">Debug / Test Pro Preview</string>
+    <string name="settings_debug_pro_preview_desc">Preview Pro features offline for QA verification</string>
+
+    <string name="rx_sheet_title">Rx &amp; Frame-Arm Scanner</string>
+    <string name="rx_sheet_desc">Parse crumpled optometrist Rx slips or temple box markings (e.g. 52-18-140) with Gemini 2.5 Flash or offline parser.</string>
+    <string name="rx_input_label">Prescription or Frame Markings</string>
+    <string name="rx_input_placeholder">OD -2.00 -0.50 x088 OS -1.75 ADD +1.50 52-18-140</string>
+    <string name="btn_pick_rx_photo">Pick Rx Photo</string>
+    <string name="btn_parse_rx">Parse Rx</string>
+    <string name="btn_load_sample_rx">Load Sample Rx Slip</string>
+    <string name="rx_parsed_header">Parsed Parameters (%1$s)</string>
+
+    <string name="dialog_new_profile_title">New Family Optical Profile</string>
+    <string name="dialog_profile_name_label">Name</string>
+    <string name="dialog_profile_rel_label">Relationship</string>
+    <string name="btn_save_profile">Create Profile</string>
+    <string name="btn_cancel">Cancel</string>
+
+    <string name="msg_measurement_saved">Optical measurement saved to profile.</string>
+    <string name="msg_profile_created">Family optical profile created.</string>
+    <string name="msg_keep_one_profile">At least one profile must remain in the vault.</string>
+    <string name="source_photo_picker">Android Photo Picker</string>
+    <string name="source_camera_capture">Camera Capture</string>
+    <string name="msg_photo_imported">Photo imported into Calibration Rig.</string>
+    <string name="msg_photo_failed">Could not decode selected image.</string>
+    <string name="msg_rx_parsed">Prescription &amp; frame specs applied.</string>
+    <string name="msg_cloud_connected">Connected to OptiMill Cloud Vault.</string>
+    <string name="msg_cloud_unavailable">Cloud sync unavailable offline.</string>
+    <string name="msg_cloud_synced_count">Synced %1$d profiles to Cloud Vault.</string>
+</resources>

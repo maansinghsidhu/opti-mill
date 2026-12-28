@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">OptiMill</string>
+    <string name="widget_description">Écart pupillaire loin/près, monoculaire OD/OS et calibre de monture enregistrés.</string>
+    <string name="shortcut_calibrate">Mesurer l\'EP</string>
+    <string name="shortcut_frame_fit">Ajustement monture</string>
+    <string name="shortcut_scan_rx">Scanner ordonnance</string>
+
+    <string name="default_profile_name">Profil principal</string>
+    <string name="default_relationship">Soi-même</string>
+    <string name="default_profile_notes">Calibré avec carte ID-1 ISO/IEC 7810</string>
+    <string name="default_calibration_source">Banc d\'étalonnage optique</string>
+
+    <string name="badge_free">Gratuit hors ligne</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="cd_rx_scanner">Ouvrir le scanner d\'ordonnance et de monture</string>
+    <string name="cd_pro_upgrade">Formules OptiMill Pro</string>
+    <string name="cd_settings">Ouvrir les paramètres du labo</string>
+    <string name="cd_close">Fermer</string>
+    <string name="cd_delete_profile">Supprimer le profil</string>
+    <string name="cd_nudge_left">Déplacer à gauche</string>
+    <string name="cd_nudge_right">Déplacer à droite</string>
+    <string name="cd_nudge_up">Déplacer vers le haut</string>
+    <string name="cd_nudge_down">Déplacer vers le bas</string>
+
+    <string name="step_calibrate">1. Verrouillage carte</string>
+    <string name="step_loupes">2. Loupes 6x</string>
+    <string name="step_frame_fit">3. Ajustement &amp; haut.</string>
+    <string name="step_vault">Coffre</string>
+
+    <string name="calibrate_heading">Verrouillage de perspective par largeur de carte</string>
+    <string name="calibrate_subtitle">Alignez les bords cyan avec n\'importe quelle carte standard ID-1 de 85.60 mm pour verrouiller l\'échelle submillimétrique hors ligne.</string>
+    <string name="hud_card_lock">Verrou ID-1</string>
+    <string name="hud_far_pd">EP de loin</string>
+    <string name="hud_seg_height">Haut. seg.</string>
+
+    <string name="ref_id1_card">Carte ID-1 (85.60 mm)</string>
+    <string name="ref_coin">Pièce (24.26 mm)</string>
+    <string name="ref_ruler_50">Règle (50.00 mm)</string>
+    <string name="label_tilt_deg">Inclinaison de perspective : %1$.1f°</string>
+
+    <string name="btn_photo_picker">Choisir une photo</string>
+    <string name="btn_camera_capture">Caméra</string>
+    <string name="btn_reset_rig">Réinitialiser le banc</string>
+    <string name="btn_next_loupes">Suivant : Loupes pupillaires 6x</string>
+    <string name="btn_next_frame_fit">Suivant : Hauteur &amp; ajustement</string>
+
+    <string name="label_far_pd_short">EP de loin</string>
+    <string name="label_near_pd_short">EP de près</string>
+    <string name="label_od_mono">OD (Droit) mono</string>
+    <string name="label_os_mono">OS (Gauche) mono</string>
+
+    <string name="target_od">OD Droit</string>
+    <string name="target_bridge">Pont</string>
+    <string name="target_os">OS Gauche</string>
+
+    <string name="btn_save_result">Enregistrer le résultat</string>
+    <string name="btn_share_order">Partager la commande</string>
+    <string name="share_order_chooser">Partager la commande optique OptiMill</string>
+
+    <string name="label_frame_pd">EP de monture (Décentrement)</string>
+    <string name="verdict_ideal">Centre optique idéal : décentrement de lentille minimal pour cette monture.</string>
+    <string name="verdict_slight">Léger décentrement : acceptable pour les verres unifocaux standard.</string>
+    <string name="verdict_wide">Alerte pont large : envisagez un pont ou une largeur de verre plus étroite.</string>
+    <string name="verdict_tight">Alerte pont étroit : l\'EP de la monture est plus étroite que votre EP anatomique.</string>
+
+    <string name="label_lens_width_a">Largeur de verre (A) : %1$.0f mm</string>
+    <string name="label_bridge_dbl">Pont (DBL) : %1$.0f mm</string>
+    <string name="matrix_title">Matrice de comparaison de montures ANSI</string>
+    <string name="btn_scan_rx">Scanner ordonnance / branche</string>
+
+    <string name="vault_profiles_title">Profils optiques familiaux</string>
+    <string name="btn_add_profile">Ajouter un profil</string>
+    <string name="vault_exports_title">Rapports et exportations opticiens</string>
+    <string name="btn_export_pdf">PDF opticien</string>
+    <string name="btn_export_csv">Export CSV</string>
+    <string name="vault_history_title">Historique des mesures</string>
+    <string name="vault_history_empty">Aucune mesure enregistrée pour le moment. Enregistrez une lecture depuis les loupes doubles.</string>
+
+    <string name="pro_sheet_title">Laboratoire OptiMill Pro</string>
+    <string name="pro_sheet_subtitle" formatted="false">La mesure principale de l\'EP et de la hauteur de segment reste 100 % gratuite hors ligne. Passez à la version Pro pour les coffres familiaux, l\'analyse d\'ordonnances par Gemini et les PDF opticiens.</string>
+    <string name="pro_perk_rx_ocr">OCR d\'ordonnance et de marquage de branche par Gemini 2.5 Flash</string>
+    <string name="pro_perk_family_vault">Profils optiques familiaux illimités et synchronisation cloud</string>
+    <string name="pro_perk_pdf_export">Fiches de vérification PDF prêtes pour opticien</string>
+    <string name="pro_perk_matrix_distance">Matrice de montures multi-paires et préréglages de près personnalisés</string>
+    <string name="pro_pending_notice">Votre achat Google Play est en attente de confirmation.</string>
+    <string name="plan_monthly_title">Pass labo mensuel</string>
+    <string name="plan_yearly_title">Pass labo annuel</string>
+    <string name="plan_lifetime_title">Déblocage Pro à vie</string>
+    <string name="plan_best_value_badge" formatted="false">Meilleur rapport qualité-prix · Économisez 48 %</string>
+    <string name="btn_unlock_plan">Débloquer</string>
+    <string name="btn_restore_purchases">Restaurer les achats</string>
+
+    <string name="settings_title">Paramètres du labo</string>
+    <string name="settings_theme_label">Apparence</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="settings_dynamic_color">Couleur dynamique Material You</string>
+    <string name="settings_dynamic_color_desc">Utiliser la palette du fond d\'écran au lieu du cyan clinique</string>
+    <string name="settings_reading_distance">Distance de lecture pour l\'EP de près</string>
+    <string name="preset_distance_mm">%1$d mm</string>
+    <string name="settings_cloud_sync_title">Coffre optique cloud optionnel</string>
+    <string name="settings_cloud_local_only">Mode local uniquement actif (aucun compte requis)</string>
+    <string name="btn_google_signin_optional">Se connecter avec Google</string>
+    <string name="btn_sync_now">Synchroniser le coffre maintenant</string>
+    <string name="btn_sign_out">Se déconnecter</string>
+    <string name="settings_debug_pro_preview">Déboguer / Tester l\'aperçu Pro</string>
+    <string name="settings_debug_pro_preview_desc">Tester les fonctionnalités Pro hors ligne pour la validation QA</string>
+
+    <string name="rx_sheet_title">Scanner d\'ordonnance et de branches</string>
+    <string name="rx_sheet_desc">Analysez des ordonnances manuscrites ou des marquages de branches (ex. 52-18-140) avec Gemini 2.5 Flash ou l\'analyseur hors ligne.</string>
+    <string name="rx_input_label">Ordonnance ou marquages de monture</string>
+    <string name="rx_input_placeholder">OD -2.00 -0.50 x088 OS -1.75 ADD +1.50 52-18-140</string>
+    <string name="btn_pick_rx_photo">Choisir une photo d\'ordonnance</string>
+    <string name="btn_parse_rx">Analyser l\'ordonnance</string>
+    <string name="btn_load_sample_rx">Charger un exemple d\'ordonnance</string>
+    <string name="rx_parsed_header">Paramètres analysés (%1$s)</string>
+
+    <string name="dialog_new_profile_title">Nouveau profil optique familial</string>
+    <string name="dialog_profile_name_label">Nom</string>
+    <string name="dialog_profile_rel_label">Lien de parenté</string>
+    <string name="btn_save_profile">Créer le profil</string>
+    <string name="btn_cancel">Annuler</string>
+
+    <string name="msg_measurement_saved">Mesure optique enregistrée dans le profil.</string>
+    <string name="msg_profile_created">Profil optique familial créé.</string>
+    <string name="msg_keep_one_profile">Au moins un profil doit rester dans le coffre.</string>
+    <string name="source_photo_picker">Sélecteur de photos Android</string>
+    <string name="source_camera_capture">Capture par caméra</string>
+    <string name="msg_photo_imported">Photo importée dans le banc d\'étalonnage.</string>
+    <string name="msg_photo_failed">Impossible de décoder l\'image sélectionnée.</string>
+    <string name="msg_rx_parsed">Ordonnance et spécifications de monture appliquées.</string>
+    <string name="msg_cloud_connected">Connecté au coffre cloud OptiMill.</string>
+    <string name="msg_cloud_unavailable">Synchronisation cloud indisponible hors ligne.</string>
+    <string name="msg_cloud_synced_count">%1$d profils synchronisés avec le coffre cloud.</string>
+</resources>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">OptiMill</string>
+    <string name="widget_description">नवीनतम दूर/निकट PD, मोनोक्युलर OD/OS, और सहेजा गया फ्रेम बॉक्स।</string>
+    <string name="shortcut_calibrate">PD मापें</string>
+    <string name="shortcut_frame_fit">फ्रेम फिट जाँच</string>
+    <string name="shortcut_scan_rx">Rx पर्ची स्कैन करें</string>
+
+    <string name="default_profile_name">प्राथमिक प्रोफ़ाइल</string>
+    <string name="default_relationship">स्वयं</string>
+    <string name="default_profile_notes">ISO/IEC 7810 ID-1 कार्ड से कैलिब्रेटेड</string>
+    <string name="default_calibration_source">ऑप्टिकल कैलिब्रेशन रिग</string>
+
+    <string name="badge_free">मुफ़्त ऑफ़लाइन</string>
+    <string name="badge_pro">प्रो</string>
+
+    <string name="cd_rx_scanner">Rx और फ्रेम स्कैनर खोलें</string>
+    <string name="cd_pro_upgrade">OptiMill प्रो प्लान्स</string>
+    <string name="cd_settings">लैब सेटिंग्स खोलें</string>
+    <string name="cd_close">बंद करें</string>
+    <string name="cd_delete_profile">प्रोफ़ाइल हटाएं</string>
+    <string name="cd_nudge_left">बाईं ओर खिसकाएं</string>
+    <string name="cd_nudge_right">दाईं ओर खिसकाएं</string>
+    <string name="cd_nudge_up">ऊपर खिसकाएं</string>
+    <string name="cd_nudge_down">नीचे खिसकाएं</string>
+
+    <string name="step_calibrate">1. कार्ड लॉक</string>
+    <string name="step_loupes">2. 6x लूप्स</string>
+    <string name="step_frame_fit">3. फिट और सेगमेंट</string>
+    <string name="step_vault">वॉल्ट</string>
+
+    <string name="calibrate_heading">कार्ड-चौड़ाई परिप्रेक्ष्य लॉक</string>
+    <string name="calibrate_subtitle">ऑफ़लाइन सब-मिलीमीटर स्केल को लॉक करने के लिए किसी भी मानक 85.60 मिमी कार्ड के साथ सियान किनारों को संरेखित करें।</string>
+    <string name="hud_card_lock">ID-1 लॉक</string>
+    <string name="hud_far_pd">दूर PD</string>
+    <string name="hud_seg_height">सेगमेंट ऊँचाई</string>
+
+    <string name="ref_id1_card">ID-1 कार्ड (85.60 मिमी)</string>
+    <string name="ref_coin">सिक्का (24.26 मिमी)</string>
+    <string name="ref_ruler_50">फुट्‌रूल (50.00 मिमी)</string>
+    <string name="label_tilt_deg">परिप्रेक्ष्य झुकाव: %1$.1f°</string>
+
+    <string name="btn_photo_picker">फ़ोटो चुनें</string>
+    <string name="btn_camera_capture">कैमरा</string>
+    <string name="btn_reset_rig">रिग रीसेट करें</string>
+    <string name="btn_next_loupes">अगला: 6x पुतली लूप्स</string>
+    <string name="btn_next_frame_fit">अगला: सेगमेंट ऊँचाई और फिट</string>
+
+    <string name="label_far_pd_short">दूर PD</string>
+    <string name="label_near_pd_short">निकट PD</string>
+    <string name="label_od_mono">OD (दायाँ) मोनो</string>
+    <string name="label_os_mono">OS (बायाँ) मोनो</string>
+
+    <string name="target_od">OD दायाँ</string>
+    <string name="target_bridge">ब्रिज</string>
+    <string name="target_os">OS बायाँ</string>
+
+    <string name="btn_save_result">परिणाम सहेजें</string>
+    <string name="btn_share_order">ऑर्डर साझा करें</string>
+    <string name="share_order_chooser">OptiMill ऑप्टिकल ऑर्डर साझा करें</string>
+
+    <string name="label_frame_pd">फ्रेम PD (डिसेंट्रेशन)</string>
+    <string name="verdict_ideal">आदर्श ऑप्टिकल सेंटर: इस फ्रेम के लिए न्यूनतम लेंस डिसेंट्रेशन।</string>
+    <string name="verdict_slight">हल्का डिसेंट्रेशन: मानक सिंगल-विज़न लेंस के लिए स्वीकार्य।</string>
+    <string name="verdict_wide">चौड़ा ब्रिज चेतावनी: संकीर्ण ब्रिज या लेंस चौड़ाई पर विचार करें।</string>
+    <string name="verdict_tight">तंग ब्रिज चेतावनी: फ्रेम PD आपकी शारीरिक PD से संकीर्ण है।</string>
+
+    <string name="label_lens_width_a">लेंस चौड़ाई (A): %1$.0f मिमी</string>
+    <string name="label_bridge_dbl">ब्रिज (DBL): %1$.0f मिमी</string>
+    <string name="matrix_title">ANSI फ्रेम तुलना मैट्रिक्स</string>
+    <string name="btn_scan_rx">Rx / टेम्पल स्कैन करें</string>
+
+    <string name="vault_profiles_title">पारिवारिक ऑप्टिकल प्रोफ़ाइलें</string>
+    <string name="btn_add_profile">प्रोफ़ाइल जोड़ें</string>
+    <string name="vault_exports_title">ऑप्टिशियन निर्यात और रिपोर्ट</string>
+    <string name="btn_export_pdf">ऑप्टिशियन PDF</string>
+    <string name="btn_export_csv">CSV निर्यात</string>
+    <string name="vault_history_title">माप इतिहास</string>
+    <string name="vault_history_empty">अभी तक कोई माप सहेजा नहीं गया। डुअल लूप्स से रीडिंग सहेजें।</string>
+
+    <string name="pro_sheet_title">OptiMill प्रो लैब</string>
+    <string name="pro_sheet_subtitle" formatted="false">कोर PD और सेगमेंट-ऊँचाई माप 100% मुफ़्त ऑफ़लाइन रहता है। पारिवारिक वॉल्ट, जेमिनी Rx पार्सिंग और ब्रांडेड ऑप्टिशियन PDF के लिए अपग्रेड करें।</string>
+    <string name="pro_perk_rx_ocr">जेमिनी 2.5 फ्लैश Rx पर्ची और टेम्पल स्टाम्प OCR</string>
+    <string name="pro_perk_family_vault">असीमित पारिवारिक ऑप्टिकल प्रोफ़ाइलें और क्लाउड सिंक</string>
+    <string name="pro_perk_pdf_export">ब्रांडेड ऑप्टिशियन-तैयार PDF सत्यापन पत्रक</string>
+    <string name="pro_perk_matrix_distance">मल्टी-पेयर फ्रेम मैट्रिक्स और कस्टम निकट प्रीसेट</string>
+    <string name="pro_pending_notice">आपकी Play खरीदारी पुष्टि की प्रतीक्षा कर रही है।</string>
+    <string name="plan_monthly_title">मासिक लैब पास</string>
+    <string name="plan_yearly_title">वार्षिक लैब पास</string>
+    <string name="plan_lifetime_title">लाइफटाइम प्रो अनलॉक</string>
+    <string name="plan_best_value_badge" formatted="false">सर्वोत्तम मूल्य · 48% बचाएं</string>
+    <string name="btn_unlock_plan">अनलॉक करें</string>
+    <string name="btn_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+
+    <string name="settings_title">लैब सेटिंग्स</string>
+    <string name="settings_theme_label">रंग रूप</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">हल्का</string>
+    <string name="theme_dark">गहरा</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="settings_dynamic_color_desc">क्लिनिकल सियान के बजाय वॉलपेपर पैलेट का उपयोग करें</string>
+    <string name="settings_reading_distance">निकट PD पठन दूरी</string>
+    <string name="preset_distance_mm">%1$d मिमी</string>
+    <string name="settings_cloud_sync_title">वैकल्पिक क्लाउड ऑप्टिकल वॉल्ट</string>
+    <string name="settings_cloud_local_only">केवल-स्थानीय मोड सक्रिय (कोई खाता आवश्यक नहीं)</string>
+    <string name="btn_google_signin_optional">Google से साइन इन करें</string>
+    <string name="btn_sync_now">वॉल्ट अब सिंक करें</string>
+    <string name="btn_sign_out">साइन आउट करें</string>
+    <string name="settings_debug_pro_preview">डिबग / प्रो पूर्वावलोकन परीक्षण</string>
+    <string name="settings_debug_pro_preview_desc">QA सत्यापन के लिए ऑफ़लाइन प्रो सुविधाओं का पूर्वावलोकन करें</string>
+
+    <string name="rx_sheet_title">Rx और फ्रेम-आर्म स्कैनर</string>
+    <string name="rx_sheet_desc">जेमिनी 2.5 फ्लैश या ऑफ़लाइन पार्सर के साथ मुड़ी हुई नेत्र विशेषज्ञ Rx पर्चियों या टेम्पल बॉक्स markings (जैसे 52-18-140) को पार्स करें।</string>
+    <string name="rx_input_label">प्रिस्क्रिप्शन या फ्रेम मार्किंग</string>
+    <string name="rx_input_placeholder">OD -2.00 -0.50 x088 OS -1.75 ADD +1.50 52-18-140</string>
+    <string name="btn_pick_rx_photo">Rx फ़ोटो चुनें</string>
+    <string name="btn_parse_rx">Rx पार्स करें</string>
+    <string name="btn_load_sample_rx">नमूना Rx पर्ची लोड करें</string>
+    <string name="rx_parsed_header">पार्स किए गए पैरामीटर (%1$s)</string>
+
+    <string name="dialog_new_profile_title">नई पारिवारिक ऑप्टिकल प्रोफ़ाइल</string>
+    <string name="dialog_profile_name_label">नाम</string>
+    <string name="dialog_profile_rel_label">रिश्ता</string>
+    <string name="btn_save_profile">प्रोफ़ाइल बनाएं</string>
+    <string name="btn_cancel">रद्द करें</string>
+
+    <string name="msg_measurement_saved">ऑप्टिकल माप प्रोफ़ाइल में सहेजा गया।</string>
+    <string name="msg_profile_created">पारिवारिक ऑप्टिकल प्रोफ़ाइल बनाई गई।</string>
+    <string name="msg_keep_one_profile">वॉल्ट में कम से कम एक प्रोफ़ाइल होना आवश्यक है।</string>
+    <string name="source_photo_picker">एंड्रॉइड फोटो पिकर</string>
+    <string name="source_camera_capture">कैमरा कैप्चर</string>
+    <string name="msg_photo_imported">कैलिब्रेशन रिग में फ़ोटो आयात की गई।</string>
+    <string name="msg_photo_failed">चयनित छवि को डिकोड नहीं किया जा सका।</string>
+    <string name="msg_rx_parsed">प्रिस्क्रिप्शन और फ्रेम विनिर्देश लागू किए गए।</string>
+    <string name="msg_cloud_connected">OptiMill क्लाउड वॉल्ट से कनेक्टेड।</string>
+    <string name="msg_cloud_unavailable">ऑफ़लाइन क्लाउड सिंक अनुपलब्ध है।</string>
+    <string name="msg_cloud_synced_count">क्लाउड वॉल्ट में %1$d प्रोफ़ाइलें सिंक की गईं।</string>
+</resources>

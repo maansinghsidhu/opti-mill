@@ -1,0 +1,13 @@
+O OptiMill é uma ferramenta offline para medir a distância interpupilar (DP), altura de segmento progressivo e ajuste de armação ANSI com precisão clínica.
+
+PRINCIPAIS RECURSOS (100% OFFLINE, SEM LOGIN OBRIGATÓRIO, SEM ANÚNCIOS):
+- Trava de perspectiva por largura de cartão: Calibre a escala submétrica contra qualquer cartão padrão ID-1 (85,60 mm), moeda ou régua de 50 mm.
+- Lupas de pupila com zoom 6x: Alinhe reflexos corneanos esquerdo (OS) e direito (OD) e o centro nasal com retículas de alta precisão.
+- DP de longe, de perto e monocular: Calcule DP binocular de longe, convergência de perto e monocular.
+- Altura de segmento progressivo e ajuste de armação: Verifique a altura de segmento, dimensões ANSI da armação e veredictos de ajuste.
+- Seletor de fotos do Android e cofre local: Importe fotos sem permissões invasivas e compartilhe pedidos ópticos.
+
+RECURSOS DO OPTIMILL PRO:
+- OCR de receitas e hastes com Gemini 2.5 Flash: Converta receitas e marcações em perfis estruturados.
+- Cofre óptico familiar ilimitado e sincronização em nuvem entre dispositivos.
+- Folhas de verificação em PDF para ópticas e matriz de comparação de armações.

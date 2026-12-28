@@ -1,0 +1,13 @@
+OptiMill es una herramienta fuera de línea para medir la distancia interpupilar (PD), la altura de segmento progresivo y el ajuste de montura ANSI con total precisión clínica.
+
+CARACTERÍSTICAS PRINCIPALES (100% FUERA DE LÍNEA, SIN CUENTA NI ANUNCIOS):
+- Bloqueo de perspectiva por ancho de tarjeta: Calibre la escala submilimétrica frente a cualquier tarjeta estándar ISO/IEC 7810 ID-1 (85.60 mm), moneda o regla de 50 mm con compensación de inclinación.
+- Lupas de pupila de aumento 6x: Alinee los reflejos corneales izquierdo (OS) y derecho (OD) y el puente nasal con retículas de precisión y ajuste táctil.
+- PD de lejos, de cerca y monocular: Calcule simultáneamente la PD binocular de lejos, de cerca y monocular.
+- Altura de segmento progresivo y ajuste de montura: Verifique la altura de segmento bifocal/progresivo, la caja de montura ANSI y veredictos de ajuste.
+- Selector de fotos de Android y bóveda local: Importe fotos sin permisos molestos y comparta pedidos ópticos en texto plano.
+
+CARACTERÍSTICAS DE OPTIMILL PRO:
+- OCR de recetas y varillas con Gemini 2.5 Flash: Analice recetas y marcajes de montura automáticamente.
+- Bóveda óptica familiar ilimitada y sincronización en la nube entre dispositivos.
+- Hojas de verificación PDF profesionales listas para ópticas y matriz comparativa de monturas.
