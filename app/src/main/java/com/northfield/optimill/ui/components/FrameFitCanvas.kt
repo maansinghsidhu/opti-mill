@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,6 +31,8 @@ import androidx.compose.ui.unit.dp
 import com.northfield.optimill.R
 import com.northfield.optimill.domain.FrameBoxSpec
 import com.northfield.optimill.domain.OpticalMeasurementResult
+import com.northfield.optimill.ui.theme.HudAmberDark
+import com.northfield.optimill.ui.theme.HudAmberLight
 import com.northfield.optimill.ui.theme.OptiMillMetricSmall
 import com.northfield.optimill.ui.theme.ReticleAmber
 import com.northfield.optimill.ui.theme.ReticleCyan
@@ -145,6 +148,7 @@ fun FrameFitOverlayCanvas(
             )
         }
 
+        val hudAmber = if (isSystemInDarkTheme()) HudAmberDark else HudAmberLight
         Box(
             modifier = Modifier
                 .align(Alignment.TopStart)
@@ -161,7 +165,7 @@ fun FrameFitOverlayCanvas(
                     result.segmentHeightMm,
                 ),
                 style = OptiMillMetricSmall,
-                color = ReticleAmber,
+                color = hudAmber,
             )
         }
 

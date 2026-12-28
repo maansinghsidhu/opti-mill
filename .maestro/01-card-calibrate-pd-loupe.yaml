@@ -1,0 +1,35 @@
+appId: com.northfield.optimill
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "canvas_card_lock"
+- tapOn:
+    id: "chip_ref_US_QUARTER"
+- tapOn:
+    id: "chip_ref_ID1_CARD"
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 25%"
+- tapOn:
+    id: "btn_next_loupes"
+- assertVisible:
+    id: "txt_far_pd"
+- assertVisible:
+    id: "txt_near_pd"
+- assertVisible:
+    id: "canvas_dual_loupe"
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 25%"
+- tapOn:
+    id: "btn_target_od"
+- tapOn:
+    id: "btn_nudge_left"
+- tapOn:
+    id: "btn_target_os"
+- tapOn:
+    id: "btn_nudge_right"
+- tapOn:
+    id: "btn_save_measurement"
+- takeScreenshot: "01-card-calibrate-pd-loupe"

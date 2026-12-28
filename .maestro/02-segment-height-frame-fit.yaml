@@ -1,0 +1,26 @@
+appId: com.northfield.optimill
+---
+- launchApp
+- tapOn:
+    id: "step_frame_fit"
+- assertVisible:
+    id: "txt_seg_height"
+- assertVisible:
+    id: "txt_fit_verdict"
+- assertVisible:
+    id: "canvas_frame_fit"
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 25%"
+- tapOn:
+    id: "chip_frame_55-18-145"
+- tapOn:
+    id: "chip_frame_52-18-140"
+- tapOn:
+    id: "btn_open_rx_scan"
+- assertVisible:
+    id: "btn_run_rx_parse"
+- tapOn:
+    id: "btn_run_rx_parse"
+- takeScreenshot: "02-segment-height-frame-fit"
+- back

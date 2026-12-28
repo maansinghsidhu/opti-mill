@@ -42,7 +42,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -184,7 +184,7 @@ fun ProPaywallSheet(
                                 Text(
                                     text = stringResource(R.string.plan_best_value_badge),
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.primary,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                                 )
                             }
                             Text(
@@ -611,15 +611,15 @@ fun NewFamilyProfileDialog(
     onCreate: (name: String, relationship: String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var relation by remember { mutableStateOf("") }
+    var name by rememberSaveable { mutableStateOf("") }
+    var relation by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         onDismissRequest = onDismiss,
         title = {
             Text(
                 text = stringResource(R.string.dialog_new_profile_title),
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
             )
         },
         text = {
@@ -654,6 +654,7 @@ fun NewFamilyProfileDialog(
                 onClick = { onCreate(name, relation) },
                 modifier = Modifier
                     .heightIn(min = 48.dp)
+                    .semantics { testTagsAsResourceId = true }
                     .testTag("btn_confirm_new_profile"),
             ) {
                 Text(stringResource(R.string.btn_save_profile))
@@ -662,7 +663,10 @@ fun NewFamilyProfileDialog(
         dismissButton = {
             TextButton(
                 onClick = onDismiss,
-                modifier = Modifier.heightIn(min = 48.dp),
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .semantics { testTagsAsResourceId = true }
+                    .testTag("btn_cancel_new_profile"),
             ) {
                 Text(stringResource(R.string.btn_cancel))
             }

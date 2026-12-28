@@ -143,7 +143,7 @@ fun DualEyeLoupeCanvas(
         // Top-left OD label
         LoupeBadge(
             text = String.format(Locale.US, "OD 6x · %.1f mm", result.odMonoPdMm),
-            color = ReticleCyan,
+            color = MaterialTheme.colorScheme.primary,
             modifier = Modifier
                 .align(Alignment.TopStart)
                 .padding(10.dp),
@@ -152,7 +152,7 @@ fun DualEyeLoupeCanvas(
         // Top-right OS label
         LoupeBadge(
             text = String.format(Locale.US, "OS 6x · %.1f mm", result.osMonoPdMm),
-            color = ReticleTeal,
+            color = MaterialTheme.colorScheme.secondary,
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .padding(10.dp),
