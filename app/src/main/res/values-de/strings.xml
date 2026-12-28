@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">OptiMill</string>
+    <string name="widget_description">PD Ferne/Nahe, monokular RE/LI und gespeicherte Fassungsbox.</string>
+    <string name="shortcut_calibrate">PD messen</string>
+    <string name="shortcut_frame_fit">Fassungs-Sitz prüfen</string>
+    <string name="shortcut_scan_rx">Rezept scannen</string>
+
+    <string name="default_profile_name">Hauptprofil</string>
+    <string name="default_relationship">Selbst</string>
+    <string name="default_profile_notes">Kalibriert mit ISO/IEC 7810 ID-1 Karte</string>
+    <string name="default_calibration_source">Optischer Kalibrierstand</string>
+
+    <string name="badge_free">Kostenlos offline</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="cd_rx_scanner">Rezept- und Fassungsscanner öffnen</string>
+    <string name="cd_pro_upgrade">OptiMill Pro Tarife</string>
+    <string name="cd_settings">Laboreinstellungen öffnen</string>
+    <string name="cd_close">Schließen</string>
+    <string name="cd_delete_profile">Profil löschen</string>
+    <string name="cd_nudge_left">Nach links verschieben</string>
+    <string name="cd_nudge_right">Nach rechts verschieben</string>
+    <string name="cd_nudge_up">Nach oben verschieben</string>
+    <string name="cd_nudge_down">Nach unten verschieben</string>
+
+    <string name="step_calibrate">1. Karten-Sperre</string>
+    <string name="step_loupes">2. 6x Lupen</string>
+    <string name="step_frame_fit">3. Sitz &amp; Höhe</string>
+    <string name="step_vault">Tresor</string>
+
+    <string name="calibrate_heading">Kartenbreiten-Perspektivsperre</string>
+    <string name="calibrate_subtitle">Richten Sie die zynblauen Kanten an einer beliebigen ISO/IEC 7810 ID-1 Standardkarte (85.60 mm) aus, um den Submillimeter-Maßstab offline zu sperren.</string>
+    <string name="hud_card_lock">ID-1 Sperre</string>
+    <string name="hud_far_pd">Ferne PD</string>
+    <string name="hud_seg_height">Seg.-Höhe</string>
+
+    <string name="ref_id1_card">ID-1 Karte (85.60 mm)</string>
+    <string name="ref_coin">Münze (24.26 mm)</string>
+    <string name="ref_ruler_50">Lineal (50.00 mm)</string>
+    <string name="label_tilt_deg">Perspektivische Neigung: %1$.1f°</string>
+
+    <string name="btn_photo_picker">Foto auswählen</string>
+    <string name="btn_camera_capture">Kamera</string>
+    <string name="btn_reset_rig">Stand zurücksetzen</string>
+    <string name="btn_next_loupes">Weiter: 6x Pupillenlupen</string>
+    <string name="btn_next_frame_fit">Weiter: Segment &amp; Sitz</string>
+
+    <string name="label_far_pd_short">Ferne PD</string>
+    <string name="label_near_pd_short">Nahe PD</string>
+    <string name="label_od_mono">RE (Rechts) mono</string>
+    <string name="label_os_mono">LI (Links) mono</string>
+
+    <string name="target_od">RE Rechts</string>
+    <string name="target_bridge">Steg</string>
+    <string name="target_os">LI Links</string>
+
+    <string name="btn_save_result">Ergebnis speichern</string>
+    <string name="btn_share_order">Bestellung teilen</string>
+    <string name="share_order_chooser">OptiMill Optikbestellung teilen</string>
+
+    <string name="label_frame_pd">Fassungs-PD (Dezentrierung)</string>
+    <string name="verdict_ideal">Ideales optisches Zentrum: minimale Glasdezentrierung für diese Fassung.</string>
+    <string name="verdict_slight">Leichte Dezentrierung: akzeptabel für Standard-Einstärkengläser.</string>
+    <string name="verdict_wide">Warnung breiter Steg: Erwägen Sie einen schmaleren Steg oder Glasbreite.</string>
+    <string name="verdict_tight">Warnung enger Steg: Fassungs-PD ist schmaler als Ihre anatomische PD.</string>
+
+    <string name="label_lens_width_a">Glasbreite (A): %1$.0f mm</string>
+    <string name="label_bridge_dbl">Steg (DBL): %1$.0f mm</string>
+    <string name="matrix_title">ANSI-Fassungsvergleichsmatrix</string>
+    <string name="btn_scan_rx">Rezept / Bügel scannen</string>
+
+    <string name="vault_profiles_title">Familien-Optikprofile</string>
+    <string name="btn_add_profile">Profil hinzufügen</string>
+    <string name="vault_exports_title">Optiker-Exporte &amp; Berichte</string>
+    <string name="btn_export_pdf">Optiker-PDF</string>
+    <string name="btn_export_csv">CSV-Export</string>
+    <string name="vault_history_title">Messverlauf</string>
+    <string name="vault_history_empty">Noch keine Messungen gespeichert. Speichern Sie eine Messung aus den Doppellupen.</string>
+
+    <string name="pro_sheet_title">OptiMill Pro Lab</string>
+    <string name="pro_sheet_subtitle" formatted="false">Die Kernmessung von PD und Segmenteshöhe bleibt zu 100 % kostenlos offline. Upgrade für Familientresore, Gemini-Rezeptanalyse und professionelle Optiker-PDFs.</string>
+    <string name="pro_perk_rx_ocr">Gemini 2.5 Flash Rezept- &amp; Brillenbügel-OCR</string>
+    <string name="pro_perk_family_vault">Unbegrenzte Familien-Optikprofile &amp; Cloud-Synchronisierung</string>
+    <string name="pro_perk_pdf_export">Optikerfertige PDF-Verifikationsbögen</string>
+    <string name="pro_perk_matrix_distance">Mehrbrillen-Matrix &amp; benutzerdefinierte Nah-Voreinstellungen</string>
+    <string name="pro_pending_notice">Ihr Google Play-Kauf wartet auf Bestätigung.</string>
+    <string name="plan_monthly_title">Monatlicher Labor-Pass</string>
+    <string name="plan_yearly_title">Jährlicher Labor-Pass</string>
+    <string name="plan_lifetime_title">Lebenslange Pro-Freischaltung</string>
+    <string name="plan_best_value_badge" formatted="false">Bestes Angebot · 48 % sparen</string>
+    <string name="btn_unlock_plan">Freischalten</string>
+    <string name="btn_restore_purchases">Käufe wiederherstellen</string>
+
+    <string name="settings_title">Laboreinstellungen</string>
+    <string name="settings_theme_label">Erscheinungsbild</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="settings_dynamic_color">Material You Dynamische Farbe</string>
+    <string name="settings_dynamic_color_desc">Hintergrund-Farbpalette anstelle von klinischem Cyan verwenden</string>
+    <string name="settings_reading_distance">Leseabstand für Nahe-PD</string>
+    <string name="preset_distance_mm">%1$d mm</string>
+    <string name="settings_cloud_sync_title">Optionaler Cloud-Optik-Tresor</string>
+    <string name="settings_cloud_local_only">Nur-Lokal-Modus aktiv (kein Konto erforderlich)</string>
+    <string name="btn_google_signin_optional">Mit Google anmelden</string>
+    <string name="btn_sync_now">Tresor jetzt synchronisieren</string>
+    <string name="btn_sign_out">Abmelden</string>
+    <string name="settings_debug_pro_preview">Pro-Vorschau debuggen / testen</string>
+    <string name="settings_debug_pro_preview_desc">Pro-Funktionen für QS-Prüfung offline testen</string>
+
+    <string name="rx_sheet_title">Rezept- &amp; Brillenbügel-Scanner</string>
+    <string name="rx_sheet_desc">Analysieren Sie handgeschriebene Brillenpässe oder Bügelmarkierungen (z. B. 52-18-140) mit Gemini 2.5 Flash oder Offline-Parser.</string>
+    <string name="rx_input_label">Rezept oder Fassungsmarkierungen</string>
+    <string name="rx_input_placeholder">RE -2.00 -0.50 x088 LI -1.75 ADD +1.50 52-18-140</string>
+    <string name="btn_pick_rx_photo">Rezeptfoto auswählen</string>
+    <string name="btn_parse_rx">Rezept analysieren</string>
+    <string name="btn_load_sample_rx">Beispielrezept laden</string>
+    <string name="rx_parsed_header">Analysierte Parameter (%1$s)</string>
+
+    <string name="dialog_new_profile_title">Neues Familien-Optikprofil</string>
+    <string name="dialog_profile_name_label">Name</string>
+    <string name="dialog_profile_rel_label">Beziehung</string>
+    <string name="btn_save_profile">Profil erstellen</string>
+    <string name="btn_cancel">Abbrechen</string>
+
+    <string name="msg_measurement_saved">Optische Messung im Profil gespeichert.</string>
+    <string name="msg_profile_created">Familien-Optikprofil erstellt.</string>
+    <string name="msg_keep_one_profile">Mindestens ein Profil muss im Tresor verbleiben.</string>
+    <string name="source_photo_picker">Android-Fotoauswahl</string>
+    <string name="source_camera_capture">Kameraaufnahme</string>
+    <string name="msg_photo_imported">Foto in Kalibrierstand importiert.</string>
+    <string name="msg_photo_failed">Ausgewähltes Bild konnte nicht dekodiert werden.</string>
+    <string name="msg_rx_parsed">Rezept und Fassungsspezifikationen angewendet.</string>
+    <string name="msg_cloud_connected">Mit OptiMill Cloud-Tresor verbunden.</string>
+    <string name="msg_cloud_unavailable">Cloud-Synchronisierung offline nicht verfügbar.</string>
+    <string name="msg_cloud_synced_count">%1$d Profile mit Cloud-Tresor synchronisiert.</string>
+</resources>

@@ -1,0 +1,13 @@
+OptiMill adalah ruang kerja pengukuran jarak pupil (PD) optik offline, tinggi segmen progresif, dan pas bingkai ANSI yang andal.
+
+FITUR UTAMA GRATIS (100% OFFLINE, TANPA AKUN DIPERLUKAN, TANPA IKLAN):
+- Kunci Perspektif Lebar Kartu: Kalibrasi skala sub-milimeter terhadap kartu ISO/IEC 7810 ID-1 standar, koin, atau rentang 50 mm.
+- Lup Pupil Diperbesar 6x Mata Ganda: Sejajarkan refleks kornea OD dan OS menggunakan vernier 0.5 mm dan penyesuaian D-pad 0.1 mm.
+- PD Jauh, Dekat & Monokular: Hitung PD jauh binokular, PD konvergensi dekat, dan PD monokular kiri/kanan secara bersamaan.
+- Tinggi Segmen Progresif & Pas Bingkai: Periksa tinggi segmen bifokal/progresif, kotak bingkai ANSI, dan putusan pas.
+- Pemilih Foto Android & Khasanah Lokal: Impor foto tanpa izin atau akun dan simpan profil secara lokal.
+
+FITUR OPTIMILL PRO:
+- OCR Resep Rx & Cap Tangkai Gemini 2.5 Flash: Parse resep optik kusut dan tanda bingkai ke dalam profil terstruktur.
+- Khasanah optik keluarga tak terbatas & Sinkronisasi Cloud.
+- Lembar verifikasi PDF siap-optisien bermerek.

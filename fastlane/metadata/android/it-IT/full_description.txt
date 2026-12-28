@@ -1,0 +1,13 @@
+OptiMill è un righello ottico offline per la distanza pupillare (PD), l'altezza dei segmenti progressivi e la calzata ANSI, progettato per ordinare occhiali con precisione clinica.
+
+CARATTERISTICHE PRINCIPALI (100% OFFLINE, ZERO LOGIN FORZATO, ZERO PUBBLICITÀ):
+- Blocco prospettico larghezza carta: calibra la scala sottomillimetrica contro qualsiasi carta standard ISO/IEC 7810 ID-1 (85,60 mm), moneta o righello da 50 mm con compensazione dell'inclinazione prospettica.
+- Lenti pupillari ingrandite 6x: allinea i riflessi corneali e il ponte nasale con reticoli a vernier da 0,5 mm e pulsantiera di precisione da 0,1 mm.
+- PD lontano, vicino e monoculare: calcola la PD binoculare per lontano e vicino e la PD monoculare sinistra/destra simultaneamente.
+- Altezza segmenti e calzata montatura: verifica altezza bifocale/progressiva, box montatura ANSI (A-DBL-Aste) e verdetti di fit.
+- Selettore foto Android e Vault locale: importa foto senza permessi o account, salva profili localmente e condividi ordini ottici in formato testuale.
+
+FUNZIONI OPTIMILL PRO:
+- OCR prescrizioni e stampi montatura con Gemini 2.5 Flash.
+- Profili ottici familiari illimitati e Cloud Sync tra dispositivi.
+- Fogli di verifica PDF brandizzati pronti per l'ottico e matrice di confronto montature.

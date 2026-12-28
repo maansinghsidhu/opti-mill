@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">OptiMill</string>
+    <string name="widget_description">Distancia interpupilar de cerca/lejos, monocular OD/OS y caja de montura guardada.</string>
+    <string name="shortcut_calibrate">Medir PD</string>
+    <string name="shortcut_frame_fit">Ajuste de montura</string>
+    <string name="shortcut_scan_rx">Escanear receta</string>
+
+    <string name="default_profile_name">Perfil principal</string>
+    <string name="default_relationship">Personal</string>
+    <string name="default_profile_notes">Calibrado con tarjeta ID-1 ISO/IEC 7810</string>
+    <string name="default_calibration_source">Banco de calibración óptica</string>
+
+    <string name="badge_free">Gratis sin conexión</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="cd_rx_scanner">Abrir escáner de receta y montura</string>
+    <string name="cd_pro_upgrade">Planes OptiMill Pro</string>
+    <string name="cd_settings">Abrir ajustes de laboratorio</string>
+    <string name="cd_close">Cerrar</string>
+    <string name="cd_delete_profile">Eliminar perfil</string>
+    <string name="cd_nudge_left">Mover a la izquierda</string>
+    <string name="cd_nudge_right">Mover a la derecha</string>
+    <string name="cd_nudge_up">Mover hacia arriba</string>
+    <string name="cd_nudge_down">Mover hacia abajo</string>
+
+    <string name="step_calibrate">1. Bloqueo de tarjeta</string>
+    <string name="step_loupes">2. Lupas 6x</string>
+    <string name="step_frame_fit">3. Ajuste y seg.</string>
+    <string name="step_vault">Bóveda</string>
+
+    <string name="calibrate_heading">Bloqueo de perspectiva por ancho de tarjeta</string>
+    <string name="calibrate_subtitle">Alinea los bordes cian con cualquier tarjeta estándar ID-1 de 85.60 mm para bloquear la escala submilimétrica sin conexión.</string>
+    <string name="hud_card_lock">Bloqueo ID-1</string>
+    <string name="hud_far_pd">PD de lejos</string>
+    <string name="hud_seg_height">Altura seg.</string>
+
+    <string name="ref_id1_card">Tarjeta ID-1 (85.60 mm)</string>
+    <string name="ref_coin">Moneda (24.26 mm)</string>
+    <string name="ref_ruler_50">Regla (50.00 mm)</string>
+    <string name="label_tilt_deg">Inclinación de perspectiva: %1$.1f°</string>
+
+    <string name="btn_photo_picker">Elegir foto</string>
+    <string name="btn_camera_capture">Cámara</string>
+    <string name="btn_reset_rig">Restablecer banco</string>
+    <string name="btn_next_loupes">Siguiente: Lupas de pupila 6x</string>
+    <string name="btn_next_frame_fit">Siguiente: Altura de seg. y ajuste</string>
+
+    <string name="label_far_pd_short">PD de lejos</string>
+    <string name="label_near_pd_short">PD de cerca</string>
+    <string name="label_od_mono">OD (Derecho) mono</string>
+    <string name="label_os_mono">OS (Izquierdo) mono</string>
+
+    <string name="target_od">OD Derecho</string>
+    <string name="target_bridge">Puente</string>
+    <string name="target_os">OS Izquierdo</string>
+
+    <string name="btn_save_result">Guardar resultado</string>
+    <string name="btn_share_order">Compartir pedido</string>
+    <string name="share_order_chooser">Compartir pedido óptico de OptiMill</string>
+
+    <string name="label_frame_pd">PD de montura (Decentración)</string>
+    <string name="verdict_ideal">Centro óptico ideal: decentración mínima de lente para esta montura.</string>
+    <string name="verdict_slight">Decentración leve: aceptable para lentes monofocales estándar.</string>
+    <string name="verdict_wide">Alerta de puente ancho: considere un puente o ancho de lente más estrecho.</string>
+    <string name="verdict_tight">Alerta de puente estrecho: la PD de la montura es menor que su PD anatómica.</string>
+
+    <string name="label_lens_width_a">Ancho de lente (A): %1$.0f mm</string>
+    <string name="label_bridge_dbl">Puente (DBL): %1$.0f mm</string>
+    <string name="matrix_title">Matriz de comparación de monturas ANSI</string>
+    <string name="btn_scan_rx">Escanear receta / varilla</string>
+
+    <string name="vault_profiles_title">Perfiles ópticos familiares</string>
+    <string name="btn_add_profile">Añadir perfil</string>
+    <string name="vault_exports_title">Informes y exportaciones para óptica</string>
+    <string name="btn_export_pdf">PDF de óptica</string>
+    <string name="btn_export_csv">Exportar CSV</string>
+    <string name="vault_history_title">Historial de mediciones</string>
+    <string name="vault_history_empty">Aún no hay mediciones guardadas. Guarde una lectura desde las lupas duales.</string>
+
+    <string name="pro_sheet_title">Laboratorio OptiMill Pro</string>
+    <string name="pro_sheet_subtitle" formatted="false">La medición principal de PD y altura de segmento sigue siendo 100% gratuita y sin conexión. Actualice para obtener bóvedas familiares, análisis de recetas con Gemini y PDF profesionales.</string>
+    <string name="pro_perk_rx_ocr">OCR de recetas y sellos de varilla con Gemini 2.5 Flash</string>
+    <string name="pro_perk_family_vault">Perfiles ópticos familiares ilimitados y sincronización en la nube</string>
+    <string name="pro_perk_pdf_export">Hojas de verificación PDF listas para ópticas</string>
+    <string name="pro_perk_matrix_distance">Matriz de monturas para múltiples pares y ajustes de cerca personalizados</string>
+    <string name="pro_pending_notice">Su compra de Google Play está pendiente de confirmación.</string>
+    <string name="plan_monthly_title">Pase de laboratorio mensual</string>
+    <string name="plan_yearly_title">Pase de laboratorio anual</string>
+    <string name="plan_lifetime_title">Desbloqueo Pro de por vida</string>
+    <string name="plan_best_value_badge" formatted="false">Mejor valor · Ahorre 48%</string>
+    <string name="btn_unlock_plan">Desbloquear</string>
+    <string name="btn_restore_purchases">Restaurar compras</string>
+
+    <string name="settings_title">Ajustes de laboratorio</string>
+    <string name="settings_theme_label">Apariencia</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="settings_dynamic_color">Color dinámico Material You</string>
+    <string name="settings_dynamic_color_desc">Usar la paleta del fondo de pantalla en vez del cian clínico</string>
+    <string name="settings_reading_distance">Distancia de lectura para PD de cerca</string>
+    <string name="preset_distance_mm">%1$d mm</string>
+    <string name="settings_cloud_sync_title">Bóveda óptica en la nube opcional</string>
+    <string name="settings_cloud_local_only">Modo solo local activo (no se requiere cuenta)</string>
+    <string name="btn_google_signin_optional">Iniciar sesión con Google</string>
+    <string name="btn_sync_now">Sincronizar bóveda ahora</string>
+    <string name="btn_sign_out">Cerrar sesión</string>
+    <string name="settings_debug_pro_preview">Depurar / Probar vista previa Pro</string>
+    <string name="settings_debug_pro_preview_desc">Probar funciones Pro sin conexión para verificación de control de calidad</string>
+
+    <string name="rx_sheet_title">Escáner de recetas y varillas</string>
+    <string name="rx_sheet_desc">Analice recetas de optometristas o marcajes de varillas (ej. 52-18-140) con Gemini 2.5 Flash o analizador sin conexión.</string>
+    <string name="rx_input_label">Receta o marcas de la montura</string>
+    <string name="rx_input_placeholder">OD -2.00 -0.50 x088 OS -1.75 ADD +1.50 52-18-140</string>
+    <string name="btn_pick_rx_photo">Elegir foto de receta</string>
+    <string name="btn_parse_rx">Analizar receta</string>
+    <string name="btn_load_sample_rx">Cargar receta de ejemplo</string>
+    <string name="rx_parsed_header">Parámetros analizados (%1$s)</string>
+
+    <string name="dialog_new_profile_title">Nuevo perfil óptico familiar</string>
+    <string name="dialog_profile_name_label">Nombre</string>
+    <string name="dialog_profile_rel_label">Parentesco</string>
+    <string name="btn_save_profile">Crear perfil</string>
+    <string name="btn_cancel">Cancelar</string>
+
+    <string name="msg_measurement_saved">Medición óptica guardada en el perfil.</string>
+    <string name="msg_profile_created">Perfil óptico familiar creado.</string>
+    <string name="msg_keep_one_profile">Debe quedar al menos un perfil en la bóveda.</string>
+    <string name="source_photo_picker">Selector de fotos de Android</string>
+    <string name="source_camera_capture">Captura de cámara</string>
+    <string name="msg_photo_imported">Foto importada al banco de calibración.</string>
+    <string name="msg_photo_failed">No se pudo descodificar la imagen seleccionada.</string>
+    <string name="msg_rx_parsed">Receta y especificaciones de montura aplicadas.</string>
+    <string name="msg_cloud_connected">Conectado a la bóveda en la nube de OptiMill.</string>
+    <string name="msg_cloud_unavailable">Sincronización en la nube no disponible sin conexión.</string>
+    <string name="msg_cloud_synced_count">Se han sincronizado %1$d perfiles con la bóveda en la nube.</string>
+</resources>

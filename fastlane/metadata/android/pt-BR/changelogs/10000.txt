@@ -1,0 +1,1 @@
+Versão inicial do OptiMill: Régua de DP e armação com trava de perspectiva de cartão, lupas de pupila 6x, verificação de altura de segmento e ajuste ANSI, widget Glance e OptiMill Pro.

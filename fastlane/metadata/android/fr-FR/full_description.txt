@@ -1,0 +1,13 @@
+OptiMill est un outil hors ligne de mesure de l'écart pupillaire (EP), de la hauteur de segment progressif et d'ajustement de monture ANSI avec une précision clinique.
+
+FONCTIONNALITÉS CLÉS (100 % HORS LIGNE, SANS COMPTE, SANS PUB) :
+- Verrouillage de perspective par carte : Calibrez l'échelle submillimétrique sur n'importe quelle carte ISO/IEC 7810 ID-1 (85.60 mm), pièce ou règle de 50 mm.
+- Loupes pupillaires grossissantes 6x : Alignez les reflets cornéens gauche (OS) et droit (OD) avec des réticules vernier de précision.
+- EP de loin, de près et monoculaire : Calculez l'EP binoculaire de loin et de près ainsi que les valeurs monoculaires.
+- Hauteur de segment progressif et ajustement de monture : Vérifiez la hauteur des segments et les boîtes de monture ANSI.
+- Sélecteur de photos Android et coffre local : Importez des photos en toute confidentialité et partagez vos commandes.
+
+FONCTIONNALITÉS OPTIMILL PRO :
+- OCR d'ordonnance et de branches par Gemini 2.5 Flash : Analysez automatiquement les ordonnances et marquages.
+- Coffre optique familial illimité et synchronisation cloud entre appareils.
+- Fiches de vérification PDF prêtes pour opticien et matrice comparative de montures.

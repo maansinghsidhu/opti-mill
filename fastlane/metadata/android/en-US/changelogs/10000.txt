@@ -1,0 +1,1 @@
+Initial release of OptiMill: PD & Frame Ruler featuring offline Card-Width Perspective Lock, Dual-Eye 6x Pupil Crosshair Loupes, progressive segment height & ANSI frame-fit checking, Android Photo Picker import, Home Screen Glance widget, and OptiMill Pro (Gemini 2.5 Flash Rx OCR, Family Optical Vault, and Optician PDF export).

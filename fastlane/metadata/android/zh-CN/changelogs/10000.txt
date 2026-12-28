@@ -1,0 +1,1 @@
+OptiMill 首发版本：支持离线 ID-1 卡片锁定、双眼 6 倍放大十字镜、渐进配镜高度与 ANSI 镜架适配检查、Android 照片选择器导入、桌面微件以及 OptiMill Pro（Gemini 2.5 Flash 处方 OCR、家庭档案库和配镜师 PDF 导出）。

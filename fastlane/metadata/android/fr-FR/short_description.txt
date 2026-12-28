@@ -1,0 +1,1 @@
+Mesurez l'écart pupillaire, la hauteur de segment et l'ajustement hors ligne.

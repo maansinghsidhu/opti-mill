@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">OptiMill</string>
+    <string name="widget_description">أحدث مسافة حدقة بعيدة وقريبة، المسافة أحادية العين OD/OS، وصندوق الإطار المحفوظ.</string>
+    <string name="shortcut_calibrate">قياس المسافة بين الحدقتين</string>
+    <string name="shortcut_frame_fit">فحص ملائمة الإطار</string>
+    <string name="shortcut_scan_rx">مسح وصفة النظارات</string>
+
+    <string name="default_profile_name">الملف الشخصي الأساسي</string>
+    <string name="default_relationship">نفسه</string>
+    <string name="default_profile_notes">معايرة باستخدام بطاقة ISO/IEC 7810 ID-1</string>
+    <string name="default_calibration_source">منصة المعايرة البصرية</string>
+
+    <string name="badge_free">مجاني بدون إنترنت</string>
+    <string name="badge_pro">احترافي</string>
+
+    <string name="cd_rx_scanner">فتح مسح الوصفات والإطارات</string>
+    <string name="cd_pro_upgrade">خطط OptiMill الاحترافية</string>
+    <string name="cd_settings">فتح إعدادات المختبر</string>
+    <string name="cd_close">إغلاق</string>
+    <string name="cd_delete_profile">حذف الملف الشخصي</string>
+    <string name="cd_nudge_left">تحريك لليسار</string>
+    <string name="cd_nudge_right">تحريك لليمين</string>
+    <string name="cd_nudge_up">تحريك للأعلى</string>
+    <string name="cd_nudge_down">تحريك للأسفل</string>
+
+    <string name="step_calibrate">1. قفل البطاقة</string>
+    <string name="step_loupes">2. عدسات مكبرة 6x</string>
+    <string name="step_frame_fit">3. الملائمة والارتفاع</string>
+    <string name="step_vault">الخزنة</string>
+
+    <string name="calibrate_heading">قفل المنظور بعرض البطاقة</string>
+    <string name="calibrate_subtitle">قم بمحاذاة الحواف السماوية مع أي بطاقة قياسية ISO/IEC 7810 ID-1 لقفل المقياس دون مليمتر دون إنترنت.</string>
+    <string name="hud_card_lock">قفل ID-1</string>
+    <string name="hud_far_pd">PD البعيدة</string>
+    <string name="hud_seg_height">ارتفاع الجزء</string>
+
+    <string name="ref_id1_card">بطاقة ID-1 (85.60 مم)</string>
+    <string name="ref_coin">عملة معدنية (24.26 مم)</string>
+    <string name="ref_ruler_50">مسطرة (50.00 مم)</string>
+    <string name="label_tilt_deg">ميل المنظور: %1$.1f°</string>
+
+    <string name="btn_photo_picker">اختر صورة</string>
+    <string name="btn_camera_capture">الكاميرا</string>
+    <string name="btn_reset_rig">إعادة ضبط المنصة</string>
+    <string name="btn_next_loupes">التالي: عدسات الحدقة 6x</string>
+    <string name="btn_next_frame_fit">التالي: ارتفاع الجزء والملائمة</string>
+
+    <string name="label_far_pd_short">PD البعيدة</string>
+    <string name="label_near_pd_short">PD القريبة</string>
+    <string name="label_od_mono">أحادي OD (اليمين)</string>
+    <string name="label_os_mono">أحادي OS (اليسار)</string>
+
+    <string name="target_od">OD اليمين</string>
+    <string name="target_bridge">الجسر</string>
+    <string name="target_os">OS اليسار</string>
+
+    <string name="btn_save_result">حفظ النتيجة</string>
+    <string name="btn_share_order">مشاركة الطلب</string>
+    <string name="share_order_chooser">مشاركة طلب OptiMill البصري</string>
+
+    <string name="label_frame_pd">PD الإطار (اللامركزية)</string>
+    <string name="verdict_ideal">المركز البصري المثالي: الحد الأدنى من لامركزية العدسة لهذا الإطار.</string>
+    <string name="verdict_slight">لامركزية طفيفة: مقبولة لعدسات الرؤية المفردة القياسية.</string>
+    <string name="verdict_wide">تنبيه جسر عريض: ضع في اعتبارك جسراً أو عرض عدسة أضيق.</string>
+    <string name="verdict_tight">تنبيه جسر ضيق: PD الإطار أضيق من PD التشريحية الخاصة بك.</string>
+
+    <string name="label_lens_width_a">عرض العدسة (A): %1$.0f مم</string>
+    <string name="label_bridge_dbl">الجسر (DBL): %1$.0f مم</string>
+    <string name="matrix_title">مصفوفة مقارنة إطارات ANSI</string>
+    <string name="btn_scan_rx">مسح الوصفة / الذراع</string>
+
+    <string name="vault_profiles_title">الملفات البصرية العائلية</string>
+    <string name="btn_add_profile">إضافة ملف شخصي</string>
+    <string name="vault_exports_title">تقارير وصادرات اختصاصي البصريات</string>
+    <string name="btn_export_pdf">PDF البصريات</string>
+    <string name="btn_export_csv">تصدير CSV</string>
+    <string name="vault_history_title">سجل القياسات</string>
+    <string name="vault_history_empty">لا توجد قياسات محفوظة بعد. احفظ قراءة من العدسات المزدوجة.</string>
+
+    <string name="pro_sheet_title">مختبر OptiMill الاحترافي</string>
+    <string name="pro_sheet_subtitle" formatted="false">يظل قياس المسافة الأساسية وارتفاع الجزء مجانياً 100% بدون إنترنت. قم الترقية للخزائن العائلية وتحليل الوصفات بالذكاء الاصطناعي وPDF الاحترافي.</string>
+    <string name="pro_perk_rx_ocr">التعرف الضوئي على الوصفات ودمغة ذراع الإطار عبر Gemini 2.5 Flash</string>
+    <string name="pro_perk_family_vault">ملفات بصرية عائلية غير محدودة ومزامنة سحابية</string>
+    <string name="pro_perk_pdf_export">أوراق التحقق بصيغة PDF جاهزة لاختصاصي البصريات</string>
+    <string name="pro_perk_matrix_distance">مصفوفة إطارات متعددة الأزواج وإعدادات القريب المخصصة</string>
+    <string name="pro_pending_notice">عملية الشراء عبر Google Play في انتظار التأكيد.</string>
+    <string name="plan_monthly_title">تصريح المختبر الشهري</string>
+    <string name="plan_yearly_title">تصريح المختبر السنوي</string>
+    <string name="plan_lifetime_title">فتح النسخة الاحترافية مدى الحياة</string>
+    <string name="plan_best_value_badge" formatted="false">أفضل قيمة · توفير 48%</string>
+    <string name="btn_unlock_plan">فتح</string>
+    <string name="btn_restore_purchases">استعادة المشتريات</string>
+
+    <string name="settings_title">إعدادات المختبر</string>
+    <string name="settings_theme_label">المظهر</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="settings_dynamic_color">الألوان الديناميكية Material You</string>
+    <string name="settings_dynamic_color_desc">استخدام لوحة خلفية الشاشة بدلاً من السماوي السريري</string>
+    <string name="settings_reading_distance">مسافة قراءة PD القريبة</string>
+    <string name="preset_distance_mm">%1$d مم</string>
+    <string name="settings_cloud_sync_title">خزنة بصرية سحابية اختيارية</string>
+    <string name="settings_cloud_local_only">وضع الجهاز المحلي فقط نشط (لا يتطلب حساباً)</string>
+    <string name="btn_google_signin_optional">تسجيل الدخول باستخدام Google</string>
+    <string name="btn_sync_now">مزامنة الخزنة الآن</string>
+    <string name="btn_sign_out">تسجيل الخروج</string>
+    <string name="settings_debug_pro_preview">اختبار التصحيح / معاينة الإصدار الاحترافي</string>
+    <string name="settings_debug_pro_preview_desc">معاينة الميزات الاحترافية دون إنترنت لتحقق ضمان الجودة</string>
+
+    <string name="rx_sheet_title">مسح الوصفة الطبية وذراع الإطار</string>
+    <string name="rx_sheet_desc">تحليل وصفات البصريات التجاعيد أو علامات صندوق الذراع (مثل 52-18-140) باستخدام Gemini 2.5 Flash أو المحلل المحلي.</string>
+    <string name="rx_input_label">الوصفة الطبية أو علامات الإطار</string>
+    <string name="rx_input_placeholder">OD -2.00 -0.50 x088 OS -1.75 ADD +1.50 52-18-140</string>
+    <string name="btn_pick_rx_photo">اختر صورة الوصفة</string>
+    <string name="btn_parse_rx">تحليل الوصفة</string>
+    <string name="btn_load_sample_rx">تحميل نموذج وصفة طبية</string>
+    <string name="rx_parsed_header">المعلمات المحللة (%1$s)</string>
+
+    <string name="dialog_new_profile_title">ملف بصري عائلي جديد</string>
+    <string name="dialog_profile_name_label">الاسم</string>
+    <string name="dialog_profile_rel_label">صلة القرابة</string>
+    <string name="btn_save_profile">إنشاء الملف الشخصي</string>
+    <string name="btn_cancel">إلغاء</string>
+
+    <string name="msg_measurement_saved">تم حفظ القياس البصري في الملف الشخصي.</string>
+    <string name="msg_profile_created">تم إنشاء الملف البصري العائلي.</string>
+    <string name="msg_keep_one_profile">يجب الاحتفاظ بملف شخصي واحد على الأقل في الخزنة.</string>
+    <string name="source_photo_picker">منتقي صور أندرويد</string>
+    <string name="source_camera_capture">التقاط الكاميرا</string>
+    <string name="msg_photo_imported">تم استيراد الصورة إلى منصة المعايرة.</string>
+    <string name="msg_photo_failed">تعذر فك تشفير الصورة المحددة.</string>
+    <string name="msg_rx_parsed">تم تطبيق الوصفة ومواصفات الإطار.</string>
+    <string name="msg_cloud_connected">تم الاتصال بخزنة OptiMill السحابية.</string>
+    <string name="msg_cloud_unavailable">مزامنة السحابة غير متاحة بدون إنترنت.</string>
+    <string name="msg_cloud_synced_count">تمت مزامنة %1$d ملفاً شخصياً مع الخزنة السحابية.</string>
+</resources>

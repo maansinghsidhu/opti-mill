@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">원/근거리 PD, 단안 OD/OS, 프레임 박스 측정.</string>
+    <string name="shortcut_calibrate">PD 측정</string>
+    <string name="shortcut_frame_fit">안경테 피팅 검사</string>
+    <string name="shortcut_scan_rx">처방전 스캔</string>
+
+    <string name="default_profile_name">기본 프로필</string>
+    <string name="default_relationship">본인</string>
+    <string name="default_profile_notes">ISO/IEC 7810 ID-1 카드로 캘리브레이션됨</string>
+    <string name="default_calibration_source">광학 캘리브레이션  rig</string>
+
+    <string name="badge_free">오프라인 무료</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="cd_rx_scanner">처방전 및 프레임 스캐너 열기</string>
+    <string name="cd_pro_upgrade">OptiMill Pro 플랜</string>
+    <string name="cd_settings">실험실 설정 열기</string>
+    <string name="cd_close">닫기</string>
+    <string name="cd_delete_profile">프로필 삭제</string>
+    <string name="cd_nudge_left">왼쪽 미세조정</string>
+    <string name="cd_nudge_right">오른쪽 미세조정</string>
+    <string name="cd_nudge_up">위쪽 미세조정</string>
+    <string name="cd_nudge_down">아래쪽 미세조정</string>
+
+    <string name="step_calibrate">1. 카드 잠금</string>
+    <string name="step_loupes">2. 6배율 돋보기</string>
+    <string name="step_frame_fit">3. 피팅 및 초점</string>
+    <string name="step_vault">보관함</string>
+
+    <string name="calibrate_heading">카드 너비 원근 잠금</string>
+    <string name="calibrate_subtitle">시안색 모서리를 표준 ISO/IEC 7810 ID-1 카드(85.60 mm)에 맞춰 오프라인에서 서브밀리미터 단위로 눈금을 고정하세요.</string>
+    <string name="hud_card_lock">ID-1 잠금</string>
+    <string name="hud_far_pd">원거리 PD</string>
+    <string name="hud_seg_height">초점 높이</string>
+
+    <string name="ref_id1_card">ID-1 카드 (85.60 mm)</string>
+    <string name="ref_coin">동전 (24.26 mm)</string>
+    <string name="ref_ruler_50">자 (50.00 mm)</string>
+    <string name="label_tilt_deg">원근 기울기: %1$.1f°</string>
+
+    <string name="btn_photo_picker">사진 선택</string>
+    <string name="btn_camera_capture">카메라</string>
+    <string name="btn_reset_rig">리그 초기화</string>
+    <string name="btn_next_loupes">다음: 6배율 동공 돋보기</string>
+    <string name="btn_next_frame_fit">다음: 초점 높이 및 피팅</string>
+
+    <string name="label_far_pd_short">원거리 PD</string>
+    <string name="label_near_pd_short">근거리 PD</string>
+    <string name="label_od_mono">OD (우안) 단안</string>
+    <string name="label_os_mono">OS (좌안) 단안</string>
+
+    <string name="target_od">OD 우안</string>
+    <string name="target_bridge">브릿지</string>
+    <string name="target_os">OS 좌안</string>
+
+    <string name="btn_save_result">결과 저장</string>
+    <string name="btn_share_order">주문 공유</string>
+    <string name="share_order_chooser">OptiMill 광학 주문 공유</string>
+
+    <string name="label_frame_pd">프레임 PD (편심)</string>
+    <string name="verdict_ideal">이상적인 광학 중심: 이 안경테의 렌즈 편심이 최소화되었습니다.</string>
+    <string name="verdict_slight">약한 편심: 표준 단초점 렌즈에 적합합니다.</string>
+    <string name="verdict_wide">넓은 브릿지 경고: 더 좁은 브릿지나 렌즈 폭을 고려하세요.</string>
+    <string name="verdict_tight">좁은 브릿지 경고: 안경테 PD가 사용자의 해부학적 PD보다 좁습니다.</string>
+
+    <string name="label_lens_width_a">렌즈 폭 (A): %1$.0f mm</string>
+    <string name="label_bridge_dbl">브릿지 (DBL): %1$.0f mm</string>
+    <string name="matrix_title">ANSI 프레임 비교 매트릭스</string>
+    <string name="btn_scan_rx">처방전 / 안경다리 스캔</string>
+
+    <string name="vault_profiles_title">가족 광학 프로필</string>
+    <string name="btn_add_profile">프로필 추가</string>
+    <string name="vault_exports_title">안경사 내보내기 및 리포트</string>
+    <string name="btn_export_pdf">안경사 PDF</string>
+    <string name="btn_export_csv">CSV 내보내기</string>
+    <string name="vault_history_title">측정 기록</string>
+    <string name="vault_history_empty">저장된 측정값이 없습니다. 듀얼 돋보기에서 측정값을 저장하세요.</string>
+
+    <string name="pro_sheet_title">OptiMill Pro Lab</string>
+    <string name="pro_sheet_subtitle" formatted="false">기본 PD 및 초점 높이 측정은 오프라인에서 100% 무료입니다. 가족 보관함, Gemini 처방전 파싱, 맞춤형 안경사 PDF 출력을 위해 Pro로 업그레이드하세요.</string>
+    <string name="pro_perk_rx_ocr">Gemini 2.5 Flash 처방전 및 안경다리 각인 OCR</string>
+    <string name="pro_perk_family_vault">무제한 가족 광학 프로필 및 클라우드 동기화</string>
+    <string name="pro_perk_pdf_export">안경사 제출용 검증 PDF 시트</string>
+    <string name="pro_perk_matrix_distance">멀티 프레임 매트릭스 및 맞춤형 근거리 프리셋</string>
+    <string name="pro_pending_notice">Google Play 결제 확인 대기 중입니다.</string>
+    <string name="plan_monthly_title">월간 실험실 패스</string>
+    <string name="plan_yearly_title">연간 실험실 패스</string>
+    <string name="plan_lifetime_title">평생 Pro 잠금 해제</string>
+    <string name="plan_best_value_badge" formatted="false">최고 가성비 · 48% 할인</string>
+    <string name="btn_unlock_plan">잠금 해제</string>
+    <string name="btn_restore_purchases">구매 복원</string>
+
+    <string name="settings_title">실험실 설정</string>
+    <string name="settings_theme_label">화면 테마</string>
+    <string name="theme_system">시스템</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_dark">다크</string>
+    <string name="settings_dynamic_color">Material You 다이내믹 컬러</string>
+    <string name="settings_dynamic_color_desc">임상용 시안색 대신 배경화면 팔레트 사용</string>
+    <string name="settings_reading_distance">근거리 PD 독서 거리</string>
+    <string name="preset_distance_mm">%1$d mm</string>
+    <string name="settings_cloud_sync_title">옵션 클라우드 광학 보관함</string>
+    <string name="settings_cloud_local_only">로컬 전용 모드 활성화 (계정 불필요)</string>
+    <string name="btn_google_signin_optional">Google로 로그인</string>
+    <string name="btn_sync_now">지금 보관함 동기화</string>
+    <string name="btn_sign_out">로그아웃</string>
+    <string name="settings_debug_pro_preview">디버그 / Pro 미리보기 테스트</string>
+    <string name="settings_debug_pro_preview_desc">QA 검증을 위해 오프라인에서 Pro 기능 미리보기</string>
+
+    <string name="rx_sheet_title">처방전 및 안경다리 스캐너</string>
+    <string name="rx_sheet_desc">Gemini 2.5 Flash 또는 오프라인 파서로 구겨진 처방전이나 안경다리 각인(예: 52-18-140)을 분석합니다.</string>
+    <string name="rx_input_label">처방전 또는 프레임 각인</string>
+    <string name="rx_input_placeholder">OD -2.00 -0.50 x088 OS -1.75 ADD +1.50 52-18-140</string>
+    <string name="btn_pick_rx_photo">처방전 사진 선택</string>
+    <string name="btn_parse_rx">처방전 파싱</string>
+    <string name="btn_load_sample_rx">샘플 처방전 불러오기</string>
+    <string name="rx_parsed_header">파싱된 파라미터 (%1$s)</string>
+
+    <string name="dialog_new_profile_title">새 가족 광학 프로필</string>
+    <string name="dialog_profile_name_label">이름</string>
+    <string name="dialog_profile_rel_label">관계</string>
+    <string name="btn_save_profile">프로필 생성</string>
+    <string name="btn_cancel">취소</string>
+
+    <string name="msg_measurement_saved">광학 측정값이 프로필에 저장되었습니다.</string>
+    <string name="msg_profile_created">가족 광학 프로필이 생성되었습니다.</string>
+    <string name="msg_keep_one_profile">보관함에는 최소 1개의 프로필이 남아 있어야 합니다.</string>
+    <string name="source_photo_picker">Android 사진 선택기</string>
+    <string name="source_camera_capture">카메라 촬영</string>
+    <string name="msg_photo_imported">사진이 캘리브레이션 리그에 가져와졌습니다.</string>
+    <string name="msg_photo_failed">선택한 이미지를 디코딩할 수 없습니다.</string>
+    <string name="msg_rx_parsed">처방전 및 프레임 사양이 적용되었습니다.</string>
+    <string name="msg_cloud_connected">OptiMill 클라우드 보관함에 연결되었습니다.</string>
+    <string name="msg_cloud_unavailable">오프라인에서는 클라우드 동기화를 사용할 수 없습니다.</string>
+    <string name="msg_cloud_synced_count">%1$d개의 프로필을 클라우드 보관함에 동기화했습니다.</string>
+</resources>

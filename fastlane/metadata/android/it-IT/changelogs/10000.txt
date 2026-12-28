@@ -1,0 +1,1 @@
+Primo rilascio di OptiMill con blocco prospettico ID-1 offline, lenti di ingrandimento 6x con reticolo, verifica altezza segmenti e calzata ANSI, importazione foto Android e OptiMill Pro (OCR Gemini 2.5 Flash, Vault familiare e PDF per ottico).

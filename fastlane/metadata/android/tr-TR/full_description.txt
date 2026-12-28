@@ -1,0 +1,13 @@
+OptiMill, klinik güvenilirlikle gözlük siparişi vermek için tasarlanmış çevrimdışı öncelikli bir optik gözbebeği mesafesi (PD), progresif segment yüksekliği ve ANSI çerçeve uyum ölçüm tezgahıdır.
+
+TEMEL ÜCRETSİZ ÖZELLİKLER (%100 ÇEVRİMDIŞI, ZORUNLU GİRİŞ YOK, REKLAM YOK):
+- Kart Genişliği Perspektif Kilidi: Herhangi bir standart ISO/IEC 7810 ID-1 kartı, madeni para veya 50 mm aralığa karşı alt milimetre ölçeğini kalibre edin.
+- Çift Gözlü 6x Büyütülmüş Gözbebeği Büyüteçleri: 0.5 mm verniyer cetvelleri ve 0.1 mm D-pad hassas hizalaması ile OD ve OS kornea reflekslerini hizalayın.
+- Uzak, Yakın ve Monoküler PD: Binoküler uzak PD, yakın konverjans PD ve sol/sağ monoküler PD\'yi aynı anda hesaplayın.
+- Progresif Segment Yüksekliği ve Çerçeve Uyumu: Bifokal/progresif segment yüksekliğini, ANSI çerçeve kutusunu ve uyum kararlarını kontrol edin.
+- Android Fotoğraf Seçici ve Yerel Kasa: İzin veya hesap gerekmeden fotoğrafları içe aktarın ve profilleri yerel olarak kaydedin.
+
+OPTIMILL PRO ÖZELLİKLERİ:
+- Gemini 2.5 Flash Reçete ve Sap Damgası OCR: Buruşturulmuş gözlükçü reçete kağıtlarını ve çerçeve sapı yazılarını yapılandırılmış profilere dönüştürün.
+- Sınırsız aile optik kasası ve Bulut Eşitleme.
+- Markalı optisyene hazır PDF doğrulama sayfaları.
