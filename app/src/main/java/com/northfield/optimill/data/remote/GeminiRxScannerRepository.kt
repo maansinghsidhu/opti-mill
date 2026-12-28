@@ -26,10 +26,18 @@ class GeminiRxScannerRepository(private val context: Context) {
             "axisOs" to Schema.integer(description = "Left eye axis 1..180"),
             "addPower" to Schema.string(description = "Reading add power, e.g. +1.50"),
             "frameCode" to Schema.string(description = "ANSI frame stamp A-DBL-Temple, e.g. 52-18-140"),
-            "parsedPdMm" to Schema.number(description = "Pupillary distance in mm"),
+            "parsedPdMm" to Schema.double(description = "Pupillary distance in mm"),
             "notes" to Schema.string(description = "Concise optometrist notes"),
         ),
-        required = listOf("sphereOd", "sphereOs", "frameCode"),
+        optionalProperties = listOf(
+            "cylinderOd",
+            "axisOd",
+            "cylinderOs",
+            "axisOs",
+            "addPower",
+            "parsedPdMm",
+            "notes",
+        ),
     )
 
     suspend fun parseRxOrFrame(

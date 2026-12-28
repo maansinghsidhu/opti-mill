@@ -26,7 +26,7 @@ class CloudVaultRepository(private val context: Context) {
         if (!FirebaseAvailability.isConfigured(context)) return null
         return runCatching {
             FirebaseAuth.getInstance().apply {
-                tenantId = BuildConfig.FIREBASE_TENANT_ID
+                setTenantId(BuildConfig.FIREBASE_TENANT_ID)
             }
         }.getOrNull()
     }
