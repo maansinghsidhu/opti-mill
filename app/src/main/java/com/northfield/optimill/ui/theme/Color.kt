@@ -15,7 +15,7 @@ val LightOnSecondary = Color(0xFFFFFFFF)
 val LightSecondaryContainer = Color(0xFFCCFBF1)
 val LightOnSecondaryContainer = Color(0xFF093D38)
 
-val LightTertiary = Color(0xFF0284C7)
+val LightTertiary = Color(0xFF0369A1)
 val LightOnTertiary = Color(0xFFFFFFFF)
 val LightTertiaryContainer = Color(0xFFE0F2FE)
 val LightOnTertiaryContainer = Color(0xFF082F49)
@@ -39,7 +39,7 @@ val LightOnErrorContainer = Color(0xFF7F1D1D)
 // Dark Mode — Precision Optometry Lab (OLED-friendly Slate Navy)
 val DarkPrimary = Color(0xFF38BDF8)
 val DarkOnPrimary = Color(0xFF04243A)
-val DarkPrimaryContainer = Color(0xFF0C4A6E)
+val DarkPrimaryContainer = Color(0xFF082F49)
 val DarkOnPrimaryContainer = Color(0xFFE0F2FE)
 
 val DarkSecondary = Color(0xFF2DD4BF)
@@ -71,6 +71,8 @@ val DarkOnErrorContainer = Color(0xFFFEE2E2)
 val ReticleCyan = Color(0xFF0284C7)
 val ReticleTeal = Color(0xFF0D9488)
 val ReticleAmber = Color(0xFFD97706)
+val HudAmberLight = Color(0xFF92400E)
+val HudAmberDark = Color(0xFFFCD34D)
 
 val OptiMillLightColors = lightColorScheme(
     primary = LightPrimary,

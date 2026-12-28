@@ -80,7 +80,6 @@ import com.northfield.optimill.ui.OptiMillUiState
 import com.northfield.optimill.ui.components.CardLockCalibrationCanvas
 import com.northfield.optimill.ui.components.DualEyeLoupeCanvas
 import com.northfield.optimill.ui.components.FrameFitOverlayCanvas
-import com.northfield.optimill.ui.theme.OptiMillMetricLarge
 import com.northfield.optimill.ui.theme.OptiMillMetricMedium
 import com.northfield.optimill.ui.theme.OptiMillMetricSmall
 import java.util.Locale
@@ -176,7 +175,9 @@ private fun WorkbenchTopHeader(
             Column(
                 modifier = Modifier
                     .weight(1f)
+                    .heightIn(min = 48.dp)
                     .clickable(onClick = onSelectVault),
+                verticalArrangement = Arrangement.Center,
             ) {
                 Text(
                     text = stringResource(R.string.app_name),
@@ -282,13 +283,12 @@ private fun StepRailBar(
             ) {
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp),
                 ) {
                     Text(
                         text = stringResource(labelRes),
                         style = MaterialTheme.typography.labelMedium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        maxLines = 2,
                     )
                 }
             }
@@ -1048,17 +1048,15 @@ private fun MetricTile(
                 text = label,
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                maxLines = 2,
             )
             AnimatedContent(targetState = value, label = "metric_roll") { displayed ->
                 Text(
                     text = displayed,
-                    style = OptiMillMetricLarge,
+                    style = OptiMillMetricMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.testTag(tag),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    maxLines = 2,
                 )
             }
         }

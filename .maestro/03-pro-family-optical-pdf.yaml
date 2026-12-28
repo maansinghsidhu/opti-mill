@@ -1,0 +1,40 @@
+appId: com.northfield.optimill
+---
+- launchApp
+- tapOn:
+    id: "btn_open_settings"
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 25%"
+- assertVisible:
+    id: "switch_debug_pro"
+- tapOn:
+    id: "switch_debug_pro"
+- back
+- tapOn:
+    id: "btn_open_pro"
+- assertVisible:
+    id: "btn_restore_purchases"
+- takeScreenshot: "03a-pro-plans"
+- back
+- tapOn:
+    id: "step_vault"
+- assertVisible:
+    id: "btn_add_profile"
+- tapOn:
+    id: "btn_add_profile"
+- assertVisible:
+    id: "input_profile_name"
+- tapOn:
+    id: "input_profile_name"
+- inputText: "Maya"
+- tapOn:
+    id: "input_profile_relation"
+- inputText: "Partner"
+- hideKeyboard
+- tapOn:
+    id: "btn_confirm_new_profile"
+- assertVisible: "Maya (Partner)"
+- assertVisible:
+    id: "btn_export_pdf"
+- takeScreenshot: "03b-pro-family-optical-pdf"

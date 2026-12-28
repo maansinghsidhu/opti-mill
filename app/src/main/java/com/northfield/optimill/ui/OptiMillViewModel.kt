@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import com.northfield.optimill.R
@@ -113,6 +114,7 @@ private data class RepoSnapshot(
 
 class OptiMillViewModel @JvmOverloads constructor(
     application: Application,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
     private val database: OpticalDatabase = Room.databaseBuilder(
         application,
         OpticalDatabase::class.java,
@@ -126,7 +128,7 @@ class OptiMillViewModel @JvmOverloads constructor(
     private val dao = database.opticalDao()
     private val json = Json { ignoreUnknownKeys = true }
 
-    private val mutableUiState = MutableStateFlow(OptiMillUiState())
+    private val mutableUiState = MutableStateFlow(restoreInitialUiState(savedStateHandle))
     val uiState: StateFlow<OptiMillUiState> = mutableUiState.asStateFlow()
 
     init {
@@ -217,6 +219,7 @@ class OptiMillViewModel @JvmOverloads constructor(
     }
 
     fun selectStep(step: WorkbenchStep) {
+        savedStateHandle["step"] = step.name
         mutableUiState.update { it.copy(currentStep = step) }
     }
 
@@ -254,7 +257,9 @@ class OptiMillViewModel @JvmOverloads constructor(
             } else {
                 state.copy(calibration = nextCal)
             }
-            recomputeUiState(nextState)
+            val computed = recomputeUiState(nextState)
+            persistTransientState(savedStateHandle, computed)
+            computed
         }
     }
 
@@ -285,7 +290,9 @@ class OptiMillViewModel @JvmOverloads constructor(
                     ),
                 )
             }
-            recomputeUiState(state.copy(activeEyeTarget = target, pupils = updated))
+            val computed = recomputeUiState(state.copy(activeEyeTarget = target, pupils = updated))
+            persistTransientState(savedStateHandle, computed)
+            computed
         }
     }
 
@@ -308,7 +315,9 @@ class OptiMillViewModel @JvmOverloads constructor(
                     lowerRimYNorm = lowerRimYNorm.coerceIn(0.49f, 0.78f),
                     presetLabel = "${lensWidthMm.toInt()}-${bridgeMm.toInt()}-${templeMm.toInt()}",
                 )
-            recomputeUiState(state.copy(frameBox = nextBox))
+            val computed = recomputeUiState(state.copy(frameBox = nextBox))
+            persistTransientState(savedStateHandle, computed)
+            computed
         }
     }
 
@@ -487,7 +496,9 @@ class OptiMillViewModel @JvmOverloads constructor(
     }
 
     fun updateRxInputText(text: String) {
-        mutableUiState.update { it.copy(rxInputText = text.take(600)) }
+        val clipped = text.take(600)
+        savedStateHandle["rx_input"] = clipped
+        mutableUiState.update { it.copy(rxInputText = clipped) }
     }
 
     fun runGeminiRxScan() {
@@ -603,6 +614,7 @@ class OptiMillViewModel @JvmOverloads constructor(
     }
 
     fun setActiveModal(sheet: ActiveModalSheet) {
+        savedStateHandle["modal"] = sheet.name
         mutableUiState.update { it.copy(activeModal = sheet) }
     }
 
@@ -633,6 +645,74 @@ class OptiMillViewModel @JvmOverloads constructor(
         super.onCleared()
         billingRepo.endConnection()
     }
+}
+
+private fun restoreInitialUiState(handle: SavedStateHandle): OptiMillUiState {
+    val step = handle.get<String>("step")
+        ?.let { runCatching { WorkbenchStep.valueOf(it) }.getOrNull() }
+        ?: WorkbenchStep.CALIBRATE
+    val modal = handle.get<String>("modal")
+        ?.let { runCatching { ActiveModalSheet.valueOf(it) }.getOrNull() }
+        ?: ActiveModalSheet.NONE
+    val ref = handle.get<String>("cal_ref")
+        ?.let { runCatching { CalibrationReference.valueOf(it) }.getOrNull() }
+        ?: CalibrationReference.ID1_CARD
+    val calibration = CalibrationState(
+        reference = ref,
+        cardLeftNorm = handle.get<Float>("cal_left") ?: 0.22f,
+        cardRightNorm = handle.get<Float>("cal_right") ?: 0.78f,
+        tiltDegrees = handle.get<Float>("cal_tilt") ?: 0f,
+    )
+    val pupils = PupilCoordinates(
+        odXNorm = handle.get<Float>("od_x") ?: 0.37f,
+        odYNorm = handle.get<Float>("od_y") ?: 0.44f,
+        osXNorm = handle.get<Float>("os_x") ?: 0.63f,
+        osYNorm = handle.get<Float>("os_y") ?: 0.44f,
+        bridgeCenterNorm = handle.get<Float>("bridge_x") ?: 0.50f,
+    )
+    val a = handle.get<Double>("frame_a") ?: 52.0
+    val dbl = handle.get<Double>("frame_dbl") ?: 18.0
+    val temple = handle.get<Double>("frame_temple") ?: 140.0
+    val frameBox = FrameBoxSpec(
+        lensWidthMm = a,
+        bridgeMm = dbl,
+        templeMm = temple,
+        lensHeightMm = handle.get<Double>("frame_b") ?: 41.0,
+        lowerRimYNorm = handle.get<Float>("frame_rim") ?: 0.57f,
+        presetLabel = "${a.toInt()}-${dbl.toInt()}-${temple.toInt()}",
+    )
+    return OptiMillUiState(
+        currentStep = step,
+        calibration = calibration,
+        pupils = pupils,
+        frameBox = frameBox,
+        rxInputText = handle.get<String>("rx_input") ?: "",
+        activeModal = modal,
+        measurement = OpticalGeometryEngine.computeOpticalMeasurements(
+            calibration = calibration,
+            pupils = pupils,
+            frameBox = frameBox,
+            readingDistanceMm = 400,
+        ),
+    )
+}
+
+private fun persistTransientState(handle: SavedStateHandle, state: OptiMillUiState) {
+    handle["step"] = state.currentStep.name
+    handle["cal_ref"] = state.calibration.reference.name
+    handle["cal_left"] = state.calibration.cardLeftNorm
+    handle["cal_right"] = state.calibration.cardRightNorm
+    handle["cal_tilt"] = state.calibration.tiltDegrees
+    handle["od_x"] = state.pupils.odXNorm
+    handle["od_y"] = state.pupils.odYNorm
+    handle["os_x"] = state.pupils.osXNorm
+    handle["os_y"] = state.pupils.osYNorm
+    handle["bridge_x"] = state.pupils.bridgeCenterNorm
+    handle["frame_a"] = state.frameBox.lensWidthMm
+    handle["frame_dbl"] = state.frameBox.bridgeMm
+    handle["frame_temple"] = state.frameBox.templeMm
+    handle["frame_b"] = state.frameBox.lensHeightMm
+    handle["frame_rim"] = state.frameBox.lowerRimYNorm
 }
 
 private fun recomputeUiState(state: OptiMillUiState): OptiMillUiState {
