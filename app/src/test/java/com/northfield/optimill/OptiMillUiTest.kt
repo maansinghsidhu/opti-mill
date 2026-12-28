@@ -9,6 +9,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import com.northfield.optimill.data.local.OpticalProfileEntity
 import com.northfield.optimill.data.local.ThemeMode
@@ -25,8 +26,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h891dp-xxhdpi")
 class OptiMillUiTest {
     @get:Rule
     val composeRule = createComposeRule()
@@ -140,22 +143,25 @@ class OptiMillUiTest {
         }
 
         // Step 1: Calibration Rig visible
-        composeRule.onNodeWithTag("canvas_card_lock").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_next_loupes").performClick()
+        composeRule.onNodeWithTag("canvas_card_lock").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_next_loupes").performScrollTo().performClick()
+        composeRule.waitForIdle()
 
         // Step 2: Dual 6x Loupes visible
-        composeRule.onNodeWithTag("canvas_dual_loupe").assertIsDisplayed()
-        composeRule.onNodeWithTag("txt_far_pd").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_nudge_left").performClick()
-        composeRule.onNodeWithTag("btn_next_frame_fit").performClick()
+        composeRule.onNodeWithTag("canvas_dual_loupe").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("txt_far_pd").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_nudge_left").performScrollTo().performClick()
+        composeRule.onNodeWithTag("btn_next_frame_fit").performScrollTo().performClick()
+        composeRule.waitForIdle()
 
         // Step 3: Segment Height & Frame Fit visible
-        composeRule.onNodeWithTag("canvas_frame_fit").assertIsDisplayed()
-        composeRule.onNodeWithTag("txt_fit_verdict").assertIsDisplayed()
+        composeRule.onNodeWithTag("canvas_frame_fit").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("txt_fit_verdict").performScrollTo().assertIsDisplayed()
 
         // Step 4: Family Optical Vault visible
         composeRule.onNodeWithTag("step_vault").performClick()
-        composeRule.onNodeWithTag("btn_add_profile").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_export_csv").assertIsDisplayed()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("btn_add_profile").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_export_csv").performScrollTo().assertIsDisplayed()
     }
 }
