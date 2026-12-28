@@ -356,62 +356,12 @@ fun LabSettingsSheet(
 
             HorizontalDivider()
 
-            // Optional Cloud Sync (never blocks cold start)
-            Card(
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                ),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.CloudSync,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
-                        Text(
-                            text = stringResource(R.string.settings_cloud_sync_title),
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                    }
-                    Text(
-                        text = state.cloudAccount?.email?.ifBlank { state.cloudAccount.uid }
-                            ?: stringResource(R.string.settings_cloud_local_only),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (state.cloudAccount == null) {
-                            OutlinedButton(
-                                onClick = onCloudSignIn,
-                                modifier = Modifier.heightIn(min = 48.dp),
-                            ) {
-                                Text(stringResource(R.string.btn_google_signin_optional))
-                            }
-                        } else {
-                            Button(
-                                onClick = onCloudSyncNow,
-                                modifier = Modifier.heightIn(min = 48.dp),
-                            ) {
-                                Text(stringResource(R.string.btn_sync_now))
-                            }
-                            TextButton(
-                                onClick = onCloudSignOut,
-                                modifier = Modifier.heightIn(min = 48.dp),
-                            ) {
-                                Text(stringResource(R.string.btn_sign_out))
-                            }
-                        }
-                    }
-                }
-            }
+            CloudVaultSettingsCard(
+                state = state,
+                onCloudSignIn = onCloudSignIn,
+                onCloudSyncNow = onCloudSyncNow,
+                onCloudSignOut = onCloudSignOut,
+            )
 
             // Clearly labeled Debug/Test Pro Preview switch for offline E2E & QA verification
             Row(
@@ -438,6 +388,70 @@ fun LabSettingsSheet(
             }
 
             Spacer(modifier = Modifier.height(12.dp))
+        }
+    }
+}
+
+@Composable
+private fun CloudVaultSettingsCard(
+    state: OptiMillUiState,
+    onCloudSignIn: () -> Unit,
+    onCloudSyncNow: () -> Unit,
+    onCloudSignOut: () -> Unit,
+) {
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        ),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.CloudSync,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+                Text(
+                    text = stringResource(R.string.settings_cloud_sync_title),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
+            Text(
+                text = state.cloudAccount?.email?.ifBlank { state.cloudAccount.uid }
+                    ?: stringResource(R.string.settings_cloud_local_only),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (state.cloudAccount == null) {
+                    OutlinedButton(
+                        onClick = onCloudSignIn,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
+                        Text(stringResource(R.string.btn_google_signin_optional))
+                    }
+                } else {
+                    Button(
+                        onClick = onCloudSyncNow,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
+                        Text(stringResource(R.string.btn_sync_now))
+                    }
+                    TextButton(
+                        onClick = onCloudSignOut,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
+                        Text(stringResource(R.string.btn_sign_out))
+                    }
+                }
+            }
         }
     }
 }

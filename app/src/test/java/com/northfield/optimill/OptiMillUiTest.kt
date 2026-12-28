@@ -17,9 +17,9 @@ import com.northfield.optimill.domain.CalibrationState
 import com.northfield.optimill.domain.FrameBoxSpec
 import com.northfield.optimill.domain.OpticalGeometryEngine
 import com.northfield.optimill.domain.PupilCoordinates
-import com.northfield.optimill.domain.WorkbenchStep
 import com.northfield.optimill.ui.OptiMillUiState
 import com.northfield.optimill.ui.screens.OptiMillWorkbenchScreen
+import com.northfield.optimill.ui.screens.WorkbenchCallbacks
 import com.northfield.optimill.ui.theme.OptiMillTheme
 import org.junit.Rule
 import org.junit.Test
@@ -69,84 +69,71 @@ class OptiMillUiTest {
                 OptiMillTheme(themeMode = ThemeMode.DARK, dynamicColor = false) {
                     OptiMillWorkbenchScreen(
                         state = uiState,
-                        onSelectStep = { step -> uiState = uiState.copy(currentStep = step) },
-                        onUpdateCalibrationBounds = { l, r, w ->
-                            val nextCal = uiState.calibration.copy(
-                                cardLeftNorm = l,
-                                cardRightNorm = r,
-                                canvasWidthPx = w,
-                            )
-                            uiState = uiState.copy(
-                                calibration = nextCal,
-                                measurement = OpticalGeometryEngine.computeOpticalMeasurements(
-                                    nextCal,
-                                    uiState.pupils,
-                                    uiState.frameBox,
-                                    400,
-                                ),
-                            )
-                        },
-                        onSelectReference = { ref ->
-                            uiState = uiState.copy(
-                                calibration = uiState.calibration.copy(reference = ref),
-                            )
-                        },
-                        onUpdateTilt = { tilt ->
-                            uiState = uiState.copy(
-                                calibration = uiState.calibration.copy(tiltDegrees = tilt),
-                            )
-                        },
-                        onPickPhoto = {},
-                        onCapturePhoto = {},
-                        onResetRig = {
-                            uiState = uiState.copy(
-                                calibration = CalibrationState(),
-                                pupils = PupilCoordinates(),
-                            )
-                        },
-                        onSelectEyeTarget = { target ->
-                            uiState = uiState.copy(activeEyeTarget = target)
-                        },
-                        onNudgeTarget = { dx, _ ->
-                            val nextPupils = when (uiState.activeEyeTarget) {
-                                ActiveEyeTarget.OD_RIGHT -> uiState.pupils.copy(
-                                    odXNorm = uiState.pupils.odXNorm + dx,
+                        callbacks = WorkbenchCallbacks(
+                            onSelectStep = { step -> uiState = uiState.copy(currentStep = step) },
+                            onUpdateCalibrationBounds = { l, r, w ->
+                                val nextCal = uiState.calibration.copy(
+                                    cardLeftNorm = l,
+                                    cardRightNorm = r,
+                                    canvasWidthPx = w,
                                 )
-                                ActiveEyeTarget.OS_LEFT -> uiState.pupils.copy(
-                                    osXNorm = uiState.pupils.osXNorm + dx,
+                                uiState = uiState.copy(
+                                    calibration = nextCal,
+                                    measurement = OpticalGeometryEngine.computeOpticalMeasurements(
+                                        nextCal,
+                                        uiState.pupils,
+                                        uiState.frameBox,
+                                        400,
+                                    ),
                                 )
-                                ActiveEyeTarget.BRIDGE -> uiState.pupils.copy(
-                                    bridgeCenterNorm = uiState.pupils.bridgeCenterNorm + dx,
+                            },
+                            onSelectReference = { ref ->
+                                uiState = uiState.copy(
+                                    calibration = uiState.calibration.copy(reference = ref),
                                 )
-                            }
-                            uiState = uiState.copy(
-                                pupils = nextPupils,
-                                measurement = OpticalGeometryEngine.computeOpticalMeasurements(
-                                    uiState.calibration,
-                                    nextPupils,
-                                    uiState.frameBox,
-                                    400,
-                                ),
-                            )
-                        },
-                        onDragLoupe = { _, _, _ -> },
-                        onUpdateFrameBox = { a, dbl, t, b, rim ->
-                            uiState = uiState.copy(
-                                frameBox = FrameBoxSpec(a, dbl, t, b, rim),
-                            )
-                        },
-                        onApplyFrameCode = {},
-                        onSaveMeasurement = {},
-                        onShareSummary = {},
-                        onSelectProfile = {},
-                        onDeleteProfile = {},
-                        onOpenNewProfileDialog = {},
-                        onExportPdf = {},
-                        onExportCsv = {},
-                        onOpenProSheet = {},
-                        onOpenSettingsSheet = {},
-                        onOpenRxSheet = {},
-                        onClearSnackbar = {},
+                            },
+                            onUpdateTilt = { tilt ->
+                                uiState = uiState.copy(
+                                    calibration = uiState.calibration.copy(tiltDegrees = tilt),
+                                )
+                            },
+                            onResetRig = {
+                                uiState = uiState.copy(
+                                    calibration = CalibrationState(),
+                                    pupils = PupilCoordinates(),
+                                )
+                            },
+                            onSelectEyeTarget = { target ->
+                                uiState = uiState.copy(activeEyeTarget = target)
+                            },
+                            onNudgeTarget = { dx, _ ->
+                                val nextPupils = when (uiState.activeEyeTarget) {
+                                    ActiveEyeTarget.OD_RIGHT -> uiState.pupils.copy(
+                                        odXNorm = uiState.pupils.odXNorm + dx,
+                                    )
+                                    ActiveEyeTarget.OS_LEFT -> uiState.pupils.copy(
+                                        osXNorm = uiState.pupils.osXNorm + dx,
+                                    )
+                                    ActiveEyeTarget.BRIDGE -> uiState.pupils.copy(
+                                        bridgeCenterNorm = uiState.pupils.bridgeCenterNorm + dx,
+                                    )
+                                }
+                                uiState = uiState.copy(
+                                    pupils = nextPupils,
+                                    measurement = OpticalGeometryEngine.computeOpticalMeasurements(
+                                        uiState.calibration,
+                                        nextPupils,
+                                        uiState.frameBox,
+                                        400,
+                                    ),
+                                )
+                            },
+                            onUpdateFrameBox = { a, dbl, t, b, rim ->
+                                uiState = uiState.copy(
+                                    frameBox = FrameBoxSpec(a, dbl, t, b, rim),
+                                )
+                            },
+                        ),
                     )
                 }
             }

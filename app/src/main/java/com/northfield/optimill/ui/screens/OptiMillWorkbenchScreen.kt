@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -57,6 +56,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -76,6 +76,7 @@ import com.northfield.optimill.domain.ActiveEyeTarget
 import com.northfield.optimill.domain.CalibrationReference
 import com.northfield.optimill.domain.FrameFitVerdict
 import com.northfield.optimill.domain.WorkbenchStep
+import com.northfield.optimill.ui.ActiveModalSheet
 import com.northfield.optimill.ui.OptiMillUiState
 import com.northfield.optimill.ui.components.CardLockCalibrationCanvas
 import com.northfield.optimill.ui.components.DualEyeLoupeCanvas
@@ -85,33 +86,35 @@ import com.northfield.optimill.ui.theme.OptiMillMetricMedium
 import com.northfield.optimill.ui.theme.OptiMillMetricSmall
 import java.util.Locale
 
+@Immutable
+data class WorkbenchCallbacks(
+    val onSelectStep: (WorkbenchStep) -> Unit = {},
+    val onUpdateCalibrationBounds: (Float, Float, Float) -> Unit = { _, _, _ -> },
+    val onSelectReference: (CalibrationReference) -> Unit = {},
+    val onUpdateTilt: (Float) -> Unit = {},
+    val onPickPhoto: () -> Unit = {},
+    val onCapturePhoto: () -> Unit = {},
+    val onResetRig: () -> Unit = {},
+    val onSelectEyeTarget: (ActiveEyeTarget) -> Unit = {},
+    val onNudgeTarget: (Float, Float) -> Unit = { _, _ -> },
+    val onDragLoupe: (ActiveEyeTarget, Float, Float) -> Unit = { _, _, _ -> },
+    val onUpdateFrameBox: (Double, Double, Double, Double, Float) -> Unit = { _, _, _, _, _ -> },
+    val onApplyFrameCode: (String) -> Unit = {},
+    val onSaveMeasurement: () -> Unit = {},
+    val onShareSummary: () -> Unit = {},
+    val onSelectProfile: (Long) -> Unit = {},
+    val onDeleteProfile: (Long) -> Unit = {},
+    val onExportPdf: () -> Unit = {},
+    val onExportCsv: () -> Unit = {},
+    val onOpenModal: (ActiveModalSheet) -> Unit = {},
+    val onClearSnackbar: () -> Unit = {},
+)
+
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun OptiMillWorkbenchScreen(
     state: OptiMillUiState,
-    onSelectStep: (WorkbenchStep) -> Unit,
-    onUpdateCalibrationBounds: (Float, Float, Float) -> Unit,
-    onSelectReference: (CalibrationReference) -> Unit,
-    onUpdateTilt: (Float) -> Unit,
-    onPickPhoto: () -> Unit,
-    onCapturePhoto: () -> Unit,
-    onResetRig: () -> Unit,
-    onSelectEyeTarget: (ActiveEyeTarget) -> Unit,
-    onNudgeTarget: (Float, Float) -> Unit,
-    onDragLoupe: (ActiveEyeTarget, Float, Float) -> Unit,
-    onUpdateFrameBox: (Double, Double, Double, Double, Float) -> Unit,
-    onApplyFrameCode: (String) -> Unit,
-    onSaveMeasurement: () -> Unit,
-    onShareSummary: () -> Unit,
-    onSelectProfile: (Long) -> Unit,
-    onDeleteProfile: (Long) -> Unit,
-    onOpenNewProfileDialog: () -> Unit,
-    onExportPdf: () -> Unit,
-    onExportCsv: () -> Unit,
-    onOpenProSheet: () -> Unit,
-    onOpenSettingsSheet: () -> Unit,
-    onOpenRxSheet: () -> Unit,
-    onClearSnackbar: () -> Unit,
+    callbacks: WorkbenchCallbacks,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -119,7 +122,7 @@ fun OptiMillWorkbenchScreen(
         val msg = state.snackbarMessage
         if (!msg.isNullOrBlank()) {
             snackbarHostState.showSnackbar(msg)
-            onClearSnackbar()
+            callbacks.onClearSnackbar()
         }
     }
 
@@ -131,10 +134,8 @@ fun OptiMillWorkbenchScreen(
         topBar = {
             WorkbenchTopHeader(
                 state = state,
-                onSelectVault = { onSelectStep(WorkbenchStep.VAULT) },
-                onOpenRx = onOpenRxSheet,
-                onOpenPro = onOpenProSheet,
-                onOpenSettings = onOpenSettingsSheet,
+                onSelectVault = { callbacks.onSelectStep(WorkbenchStep.VAULT) },
+                onOpenModal = callbacks.onOpenModal,
             )
         },
     ) { innerPadding ->
@@ -146,7 +147,7 @@ fun OptiMillWorkbenchScreen(
         ) {
             StepRailBar(
                 currentStep = state.currentStep,
-                onSelectStep = onSelectStep,
+                onSelectStep = callbacks.onSelectStep,
             )
 
             Box(
@@ -159,41 +160,19 @@ fun OptiMillWorkbenchScreen(
                 when (state.currentStep) {
                     WorkbenchStep.CALIBRATE -> CalibrateStepPane(
                         state = state,
-                        onUpdateCalibrationBounds = onUpdateCalibrationBounds,
-                        onSelectReference = onSelectReference,
-                        onUpdateTilt = onUpdateTilt,
-                        onPickPhoto = onPickPhoto,
-                        onCapturePhoto = onCapturePhoto,
-                        onResetRig = onResetRig,
-                        onNextLoupes = { onSelectStep(WorkbenchStep.LOUPES) },
+                        callbacks = callbacks,
                     )
                     WorkbenchStep.LOUPES -> DualLoupeStepPane(
                         state = state,
-                        onSelectEyeTarget = onSelectEyeTarget,
-                        onNudgeTarget = onNudgeTarget,
-                        onDragLoupe = onDragLoupe,
-                        onSaveMeasurement = onSaveMeasurement,
-                        onShareSummary = onShareSummary,
-                        onNextFrameFit = { onSelectStep(WorkbenchStep.FRAME_FIT) },
+                        callbacks = callbacks,
                     )
                     WorkbenchStep.FRAME_FIT -> FrameFitStepPane(
                         state = state,
-                        onUpdateFrameBox = onUpdateFrameBox,
-                        onApplyFrameCode = onApplyFrameCode,
-                        onSaveMeasurement = onSaveMeasurement,
-                        onOpenRxSheet = onOpenRxSheet,
-                        onOpenProSheet = onOpenProSheet,
+                        callbacks = callbacks,
                     )
                     WorkbenchStep.VAULT -> VaultStepPane(
                         state = state,
-                        onSelectProfile = onSelectProfile,
-                        onDeleteProfile = onDeleteProfile,
-                        onOpenNewProfileDialog = onOpenNewProfileDialog,
-                        onOpenRxSheet = onOpenRxSheet,
-                        onExportPdf = onExportPdf,
-                        onExportCsv = onExportCsv,
-                        onShareSummary = onShareSummary,
-                        onOpenProSheet = onOpenProSheet,
+                        callbacks = callbacks,
                     )
                 }
             }
@@ -205,9 +184,7 @@ fun OptiMillWorkbenchScreen(
 private fun WorkbenchTopHeader(
     state: OptiMillUiState,
     onSelectVault: () -> Unit,
-    onOpenRx: () -> Unit,
-    onOpenPro: () -> Unit,
-    onOpenSettings: () -> Unit,
+    onOpenModal: (ActiveModalSheet) -> Unit,
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surface,
@@ -251,7 +228,7 @@ private fun WorkbenchTopHeader(
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(
-                    onClick = onOpenRx,
+                    onClick = { onOpenModal(ActiveModalSheet.RX_SCAN) },
                     modifier = Modifier
                         .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                         .testTag("btn_open_rx_scan"),
@@ -262,7 +239,7 @@ private fun WorkbenchTopHeader(
                     )
                 }
                 IconButton(
-                    onClick = onOpenPro,
+                    onClick = { onOpenModal(ActiveModalSheet.PRO) },
                     modifier = Modifier
                         .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                         .testTag("btn_open_pro"),
@@ -274,7 +251,7 @@ private fun WorkbenchTopHeader(
                     )
                 }
                 IconButton(
-                    onClick = onOpenSettings,
+                    onClick = { onOpenModal(ActiveModalSheet.SETTINGS) },
                     modifier = Modifier
                         .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                         .testTag("btn_open_settings"),
@@ -348,13 +325,7 @@ private fun StepRailBar(
 @Composable
 private fun CalibrateStepPane(
     state: OptiMillUiState,
-    onUpdateCalibrationBounds: (Float, Float, Float) -> Unit,
-    onSelectReference: (CalibrationReference) -> Unit,
-    onUpdateTilt: (Float) -> Unit,
-    onPickPhoto: () -> Unit,
-    onCapturePhoto: () -> Unit,
-    onResetRig: () -> Unit,
-    onNextLoupes: () -> Unit,
+    callbacks: WorkbenchCallbacks,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
@@ -371,10 +342,9 @@ private fun CalibrateStepPane(
             calibration = state.calibration,
             pxPerMm = state.measurement.pxPerMm,
             importedPhoto = state.importedPhoto,
-            onCardBoundsChanged = onUpdateCalibrationBounds,
+            onCardBoundsChanged = callbacks.onUpdateCalibrationBounds,
         )
 
-        // Calibration Reference Selector
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -387,7 +357,7 @@ private fun CalibrateStepPane(
                 }
                 FilterChip(
                     selected = state.calibration.reference == ref,
-                    onClick = { onSelectReference(ref) },
+                    onClick = { callbacks.onSelectReference(ref) },
                     label = { Text(stringResource(labelRes)) },
                     modifier = Modifier
                         .heightIn(min = 48.dp)
@@ -396,7 +366,6 @@ private fun CalibrateStepPane(
             }
         }
 
-        // Card Width Fine Nudge + Tilt Slider
         Card(
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -426,19 +395,18 @@ private fun CalibrateStepPane(
                 }
                 Slider(
                     value = state.calibration.tiltDegrees,
-                    onValueChange = onUpdateTilt,
+                    onValueChange = callbacks.onUpdateTilt,
                     valueRange = 0f..15f,
                 )
             }
         }
 
-        // Photo Picker & Camera Actions
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             FilledTonalButton(
-                onClick = onPickPhoto,
+                onClick = callbacks.onPickPhoto,
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .testTag("btn_pick_photo"),
@@ -448,7 +416,7 @@ private fun CalibrateStepPane(
                 Text(stringResource(R.string.btn_photo_picker))
             }
             OutlinedButton(
-                onClick = onCapturePhoto,
+                onClick = callbacks.onCapturePhoto,
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .testTag("btn_capture_photo"),
@@ -458,7 +426,7 @@ private fun CalibrateStepPane(
                 Text(stringResource(R.string.btn_camera_capture))
             }
             OutlinedButton(
-                onClick = onResetRig,
+                onClick = callbacks.onResetRig,
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .testTag("btn_reset_rig"),
@@ -470,7 +438,7 @@ private fun CalibrateStepPane(
         }
 
         Button(
-            onClick = onNextLoupes,
+            onClick = { callbacks.onSelectStep(WorkbenchStep.LOUPES) },
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 52.dp)
@@ -486,16 +454,9 @@ private fun CalibrateStepPane(
 @Composable
 private fun DualLoupeStepPane(
     state: OptiMillUiState,
-    onSelectEyeTarget: (ActiveEyeTarget) -> Unit,
-    onNudgeTarget: (Float, Float) -> Unit,
-    onDragLoupe: (ActiveEyeTarget, Float, Float) -> Unit,
-    onSaveMeasurement: () -> Unit,
-    onShareSummary: () -> Unit,
-    onNextFrameFit: () -> Unit,
+    callbacks: WorkbenchCallbacks,
 ) {
-    val haptics = LocalHapticFeedback.current
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        // Clinical Millimeter Readouts Strip
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -537,11 +498,10 @@ private fun DualLoupeStepPane(
             result = state.measurement,
             activeTarget = state.activeEyeTarget,
             importedPhoto = state.importedPhoto,
-            onSelectTarget = onSelectEyeTarget,
-            onDragDelta = onDragLoupe,
+            onSelectTarget = callbacks.onSelectEyeTarget,
+            onDragDelta = callbacks.onDragLoupe,
         )
 
-        // Target Selector (OD / Bridge / OS)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -554,7 +514,7 @@ private fun DualLoupeStepPane(
             targets.forEach { (target, resId, tag) ->
                 FilterChip(
                     selected = state.activeEyeTarget == target,
-                    onClick = { onSelectEyeTarget(target) },
+                    onClick = { callbacks.onSelectEyeTarget(target) },
                     label = { Text(stringResource(resId)) },
                     modifier = Modifier
                         .weight(1f)
@@ -564,88 +524,14 @@ private fun DualLoupeStepPane(
             }
         }
 
-        // Precision Sub-Millimeter D-Pad Nudger
-        Card(
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            ),
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceEvenly,
-            ) {
-                OutlinedButton(
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onNudgeTarget(-0.006f, 0f)
-                    },
-                    contentPadding = PaddingValues(horizontal = 12.dp),
-                    modifier = Modifier
-                        .sizeIn(minWidth = 56.dp, minHeight = 48.dp)
-                        .testTag("btn_nudge_left"),
-                ) {
-                    Icon(
-                        Icons.Rounded.KeyboardArrowLeft,
-                        contentDescription = stringResource(R.string.cd_nudge_left),
-                    )
-                }
-                OutlinedButton(
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onNudgeTarget(0f, -0.006f)
-                    },
-                    contentPadding = PaddingValues(horizontal = 12.dp),
-                    modifier = Modifier
-                        .sizeIn(minWidth = 56.dp, minHeight = 48.dp)
-                        .testTag("btn_nudge_up"),
-                ) {
-                    Icon(
-                        Icons.Rounded.KeyboardArrowUp,
-                        contentDescription = stringResource(R.string.cd_nudge_up),
-                    )
-                }
-                OutlinedButton(
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onNudgeTarget(0f, 0.006f)
-                    },
-                    contentPadding = PaddingValues(horizontal = 12.dp),
-                    modifier = Modifier
-                        .sizeIn(minWidth = 56.dp, minHeight = 48.dp)
-                        .testTag("btn_nudge_down"),
-                ) {
-                    Icon(
-                        Icons.Rounded.KeyboardArrowDown,
-                        contentDescription = stringResource(R.string.cd_nudge_down),
-                    )
-                }
-                OutlinedButton(
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onNudgeTarget(0.006f, 0f)
-                    },
-                    contentPadding = PaddingValues(horizontal = 12.dp),
-                    modifier = Modifier
-                        .sizeIn(minWidth = 56.dp, minHeight = 48.dp)
-                        .testTag("btn_nudge_right"),
-                ) {
-                    Icon(
-                        Icons.Rounded.KeyboardArrowRight,
-                        contentDescription = stringResource(R.string.cd_nudge_right),
-                    )
-                }
-            }
-        }
+        LoupeNudgePad(onNudgeTarget = callbacks.onNudgeTarget)
 
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             FilledTonalButton(
-                onClick = onSaveMeasurement,
+                onClick = callbacks.onSaveMeasurement,
                 modifier = Modifier
                     .weight(1f)
                     .heightIn(min = 48.dp)
@@ -656,7 +542,7 @@ private fun DualLoupeStepPane(
                 Text(stringResource(R.string.btn_save_result))
             }
             OutlinedButton(
-                onClick = onShareSummary,
+                onClick = callbacks.onShareSummary,
                 modifier = Modifier
                     .weight(1f)
                     .heightIn(min = 48.dp)
@@ -669,7 +555,7 @@ private fun DualLoupeStepPane(
         }
 
         Button(
-            onClick = onNextFrameFit,
+            onClick = { callbacks.onSelectStep(WorkbenchStep.FRAME_FIT) },
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 52.dp)
@@ -682,15 +568,92 @@ private fun DualLoupeStepPane(
     }
 }
 
+@Composable
+private fun LoupeNudgePad(
+    onNudgeTarget: (Float, Float) -> Unit,
+) {
+    val haptics = LocalHapticFeedback.current
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        ),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceEvenly,
+        ) {
+            OutlinedButton(
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onNudgeTarget(-0.006f, 0f)
+                },
+                contentPadding = PaddingValues(horizontal = 12.dp),
+                modifier = Modifier
+                    .sizeIn(minWidth = 56.dp, minHeight = 48.dp)
+                    .testTag("btn_nudge_left"),
+            ) {
+                Icon(
+                    Icons.Rounded.KeyboardArrowLeft,
+                    contentDescription = stringResource(R.string.cd_nudge_left),
+                )
+            }
+            OutlinedButton(
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onNudgeTarget(0f, -0.006f)
+                },
+                contentPadding = PaddingValues(horizontal = 12.dp),
+                modifier = Modifier
+                    .sizeIn(minWidth = 56.dp, minHeight = 48.dp)
+                    .testTag("btn_nudge_up"),
+            ) {
+                Icon(
+                    Icons.Rounded.KeyboardArrowUp,
+                    contentDescription = stringResource(R.string.cd_nudge_up),
+                )
+            }
+            OutlinedButton(
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onNudgeTarget(0f, 0.006f)
+                },
+                contentPadding = PaddingValues(horizontal = 12.dp),
+                modifier = Modifier
+                    .sizeIn(minWidth = 56.dp, minHeight = 48.dp)
+                    .testTag("btn_nudge_down"),
+            ) {
+                Icon(
+                    Icons.Rounded.KeyboardArrowDown,
+                    contentDescription = stringResource(R.string.cd_nudge_down),
+                )
+            }
+            OutlinedButton(
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onNudgeTarget(0.006f, 0f)
+                },
+                contentPadding = PaddingValues(horizontal = 12.dp),
+                modifier = Modifier
+                    .sizeIn(minWidth = 56.dp, minHeight = 48.dp)
+                    .testTag("btn_nudge_right"),
+            ) {
+                Icon(
+                    Icons.Rounded.KeyboardArrowRight,
+                    contentDescription = stringResource(R.string.cd_nudge_right),
+                )
+            }
+        }
+    }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FrameFitStepPane(
     state: OptiMillUiState,
-    onUpdateFrameBox: (Double, Double, Double, Double, Float) -> Unit,
-    onApplyFrameCode: (String) -> Unit,
-    onSaveMeasurement: () -> Unit,
-    onOpenRxSheet: () -> Unit,
-    onOpenProSheet: () -> Unit,
+    callbacks: WorkbenchCallbacks,
 ) {
     val verdictRes = when (state.measurement.fitVerdict) {
         FrameFitVerdict.IDEAL_CENTER -> R.string.verdict_ideal
@@ -743,7 +706,7 @@ private fun FrameFitStepPane(
             frameBox = state.frameBox,
             result = state.measurement,
             onLowerRimNormChanged = { nextRim ->
-                onUpdateFrameBox(
+                callbacks.onUpdateFrameBox(
                     state.frameBox.lensWidthMm,
                     state.frameBox.bridgeMm,
                     state.frameBox.templeMm,
@@ -753,7 +716,6 @@ private fun FrameFitStepPane(
             },
         )
 
-        // Frame Stamp Quick Presets
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -761,7 +723,7 @@ private fun FrameFitStepPane(
             listOf("49-19-140", "52-18-140", "55-18-145").forEach { code ->
                 FilterChip(
                     selected = state.frameBox.presetLabel == code,
-                    onClick = { onApplyFrameCode(code) },
+                    onClick = { callbacks.onApplyFrameCode(code) },
                     label = { Text(code) },
                     modifier = Modifier
                         .heightIn(min = 48.dp)
@@ -770,7 +732,6 @@ private fun FrameFitStepPane(
             }
         }
 
-        // Lens Width & Bridge Sliders
         Card(
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -787,7 +748,7 @@ private fun FrameFitStepPane(
                 Slider(
                     value = state.frameBox.lensWidthMm.toFloat(),
                     onValueChange = { a ->
-                        onUpdateFrameBox(
+                        callbacks.onUpdateFrameBox(
                             a.toInt().toDouble(),
                             state.frameBox.bridgeMm,
                             state.frameBox.templeMm,
@@ -804,7 +765,7 @@ private fun FrameFitStepPane(
                 Slider(
                     value = state.frameBox.bridgeMm.toFloat(),
                     onValueChange = { dbl ->
-                        onUpdateFrameBox(
+                        callbacks.onUpdateFrameBox(
                             state.frameBox.lensWidthMm,
                             dbl.toInt().toDouble(),
                             state.frameBox.templeMm,
@@ -817,62 +778,17 @@ private fun FrameFitStepPane(
             }
         }
 
-        // Comparison Matrix Preview
-        Card(
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            ),
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = stringResource(R.string.matrix_title),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    if (!state.isPro) {
-                        OutlinedButton(
-                            onClick = onOpenProSheet,
-                            modifier = Modifier.heightIn(min = 48.dp),
-                        ) {
-                            Text(stringResource(R.string.badge_pro))
-                        }
-                    }
-                }
-                val visibleProfiles = if (state.isPro) state.profiles else state.profiles.take(2)
-                visibleProfiles.forEach { p ->
-                    val framePd = p.lensWidthMm + p.bridgeMm
-                    val dec = (framePd - state.measurement.farPdMm) / 2.0
-                    Text(
-                        text = String.format(
-                            Locale.US,
-                            "%s · %.0f-%.0f-%.0f · %+.1f mm",
-                            p.displayName,
-                            p.lensWidthMm,
-                            p.bridgeMm,
-                            p.templeMm,
-                            dec,
-                        ),
-                        style = OptiMillMetricSmall,
-                    )
-                }
-            }
-        }
+        FrameComparisonMatrixCard(
+            state = state,
+            onOpenPro = { callbacks.onOpenModal(ActiveModalSheet.PRO) },
+        )
 
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             FilledTonalButton(
-                onClick = onSaveMeasurement,
+                onClick = callbacks.onSaveMeasurement,
                 modifier = Modifier
                     .weight(1f)
                     .heightIn(min = 48.dp),
@@ -882,7 +798,7 @@ private fun FrameFitStepPane(
                 Text(stringResource(R.string.btn_save_result))
             }
             OutlinedButton(
-                onClick = onOpenRxSheet,
+                onClick = { callbacks.onOpenModal(ActiveModalSheet.RX_SCAN) },
                 modifier = Modifier
                     .weight(1f)
                     .heightIn(min = 48.dp),
@@ -895,18 +811,66 @@ private fun FrameFitStepPane(
     }
 }
 
+@Composable
+private fun FrameComparisonMatrixCard(
+    state: OptiMillUiState,
+    onOpenPro: () -> Unit,
+) {
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        ),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.matrix_title),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                if (!state.isPro) {
+                    OutlinedButton(
+                        onClick = onOpenPro,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
+                        Text(stringResource(R.string.badge_pro))
+                    }
+                }
+            }
+            val visibleProfiles = if (state.isPro) state.profiles else state.profiles.take(2)
+            visibleProfiles.forEach { p ->
+                val framePd = p.lensWidthMm + p.bridgeMm
+                val dec = (framePd - state.measurement.farPdMm) / 2.0
+                Text(
+                    text = String.format(
+                        Locale.US,
+                        "%s · %.0f-%.0f-%.0f · %+.1f mm",
+                        p.displayName,
+                        p.lensWidthMm,
+                        p.bridgeMm,
+                        p.templeMm,
+                        dec,
+                    ),
+                    style = OptiMillMetricSmall,
+                )
+            }
+        }
+    }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun VaultStepPane(
     state: OptiMillUiState,
-    onSelectProfile: (Long) -> Unit,
-    onDeleteProfile: (Long) -> Unit,
-    onOpenNewProfileDialog: () -> Unit,
-    onOpenRxSheet: () -> Unit,
-    onExportPdf: () -> Unit,
-    onExportCsv: () -> Unit,
-    onShareSummary: () -> Unit,
-    onOpenProSheet: () -> Unit,
+    callbacks: WorkbenchCallbacks,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(
@@ -919,7 +883,7 @@ private fun VaultStepPane(
                 style = MaterialTheme.typography.titleLarge,
             )
             Button(
-                onClick = onOpenNewProfileDialog,
+                onClick = { callbacks.onOpenModal(ActiveModalSheet.NEW_PROFILE) },
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .testTag("btn_add_profile"),
@@ -942,7 +906,7 @@ private fun VaultStepPane(
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { onSelectProfile(profile.id) },
+                    .clickable { callbacks.onSelectProfile(profile.id) },
             ) {
                 Row(
                     modifier = Modifier
@@ -975,7 +939,7 @@ private fun VaultStepPane(
                     }
                     if (state.profiles.size > 1) {
                         IconButton(
-                            onClick = { onDeleteProfile(profile.id) },
+                            onClick = { callbacks.onDeleteProfile(profile.id) },
                             modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
                         ) {
                             Icon(
@@ -988,7 +952,6 @@ private fun VaultStepPane(
             }
         }
 
-        // Export & Optician Sheet Actions
         Text(
             text = stringResource(R.string.vault_exports_title),
             style = MaterialTheme.typography.titleMedium,
@@ -999,7 +962,11 @@ private fun VaultStepPane(
         ) {
             Button(
                 onClick = {
-                    if (state.isPro) onExportPdf() else onOpenProSheet()
+                    if (state.isPro) {
+                        callbacks.onExportPdf()
+                    } else {
+                        callbacks.onOpenModal(ActiveModalSheet.PRO)
+                    }
                 },
                 modifier = Modifier
                     .heightIn(min = 48.dp)
@@ -1010,7 +977,7 @@ private fun VaultStepPane(
                 Text(stringResource(R.string.btn_export_pdf))
             }
             FilledTonalButton(
-                onClick = onExportCsv,
+                onClick = callbacks.onExportCsv,
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .testTag("btn_export_csv"),
@@ -1020,7 +987,7 @@ private fun VaultStepPane(
                 Text(stringResource(R.string.btn_export_csv))
             }
             OutlinedButton(
-                onClick = onShareSummary,
+                onClick = callbacks.onShareSummary,
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 Icon(Icons.Rounded.Share, contentDescription = null)
@@ -1028,7 +995,7 @@ private fun VaultStepPane(
                 Text(stringResource(R.string.btn_share_order))
             }
             OutlinedButton(
-                onClick = onOpenRxSheet,
+                onClick = { callbacks.onOpenModal(ActiveModalSheet.RX_SCAN) },
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 Icon(Icons.Rounded.DocumentScanner, contentDescription = null)
@@ -1037,7 +1004,6 @@ private fun VaultStepPane(
             }
         }
 
-        // History Timeline
         Text(
             text = stringResource(R.string.vault_history_title),
             style = MaterialTheme.typography.titleMedium,

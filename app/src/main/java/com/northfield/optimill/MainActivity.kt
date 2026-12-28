@@ -17,12 +17,16 @@ import androidx.compose.runtime.getValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.optimill.domain.WorkbenchStep
+import com.northfield.optimill.ui.ActiveModalSheet
+import com.northfield.optimill.ui.CloudIntent
 import com.northfield.optimill.ui.OptiMillViewModel
+import com.northfield.optimill.ui.SettingsIntent
 import com.northfield.optimill.ui.components.LabSettingsSheet
 import com.northfield.optimill.ui.components.NewFamilyProfileDialog
 import com.northfield.optimill.ui.components.ProPaywallSheet
 import com.northfield.optimill.ui.components.RxScannerModalSheet
 import com.northfield.optimill.ui.screens.OptiMillWorkbenchScreen
+import com.northfield.optimill.ui.screens.WorkbenchCallbacks
 import com.northfield.optimill.ui.theme.OptiMillTheme
 import java.io.IOException
 
@@ -64,7 +68,8 @@ class MainActivity : ComponentActivity() {
                 contract = ActivityResultContracts.CreateDocument("text/csv"),
             ) { uri ->
                 if (uri != null) {
-                    writeBytesToUri(uri, viewModel.buildCsvExport().toByteArray(Charsets.UTF_8))
+                    val (_, csv, _) = viewModel.buildExportPayloads()
+                    writeBytesToUri(uri, csv.toByteArray(Charsets.UTF_8))
                 }
             }
 
@@ -72,7 +77,8 @@ class MainActivity : ComponentActivity() {
                 contract = ActivityResultContracts.CreateDocument("application/pdf"),
             ) { uri ->
                 if (uri != null) {
-                    writeBytesToUri(uri, viewModel.buildOpticianPdf())
+                    val (_, _, pdfBytes) = viewModel.buildExportPayloads()
+                    writeBytesToUri(uri, pdfBytes)
                 }
             }
 
@@ -82,70 +88,86 @@ class MainActivity : ComponentActivity() {
             ) {
                 OptiMillWorkbenchScreen(
                     state = state,
-                    onSelectStep = viewModel::selectStep,
-                    onUpdateCalibrationBounds = viewModel::updateCalibrationBounds,
-                    onSelectReference = viewModel::selectReference,
-                    onUpdateTilt = viewModel::updateTiltDegrees,
-                    onPickPhoto = {
-                        photoPickerLauncher.launch(
-                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-                        )
-                    },
-                    onCapturePhoto = {
-                        val hasCam = ContextCompat.checkSelfPermission(
-                            this@MainActivity,
-                            Manifest.permission.CAMERA,
-                        ) == PackageManager.PERMISSION_GRANTED
-                        if (hasCam) {
-                            cameraLauncher.launch(null)
-                        } else {
-                            cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
-                        }
-                    },
-                    onResetRig = viewModel::resetCalibrationRig,
-                    onSelectEyeTarget = viewModel::selectEyeTarget,
-                    onNudgeTarget = viewModel::nudgeActiveTarget,
-                    onDragLoupe = viewModel::dragLoupeTarget,
-                    onUpdateFrameBox = viewModel::updateFrameBox,
-                    onApplyFrameCode = viewModel::applyFrameCode,
-                    onSaveMeasurement = viewModel::saveCurrentMeasurement,
-                    onShareSummary = { shareTextSummary(viewModel.buildPlainTextOrderSummary()) },
-                    onSelectProfile = viewModel::selectProfile,
-                    onDeleteProfile = viewModel::deleteProfile,
-                    onOpenNewProfileDialog = { viewModel.toggleNewProfileDialog(true) },
-                    onExportPdf = { pdfExportLauncher.launch("optimill_optician_sheet.pdf") },
-                    onExportCsv = { csvExportLauncher.launch("optimill_profiles.csv") },
-                    onOpenProSheet = { viewModel.toggleProSheet(true) },
-                    onOpenSettingsSheet = { viewModel.toggleSettingsSheet(true) },
-                    onOpenRxSheet = { viewModel.toggleRxSheet(true) },
-                    onClearSnackbar = viewModel::clearSnackbar,
+                    callbacks = WorkbenchCallbacks(
+                        onSelectStep = viewModel::selectStep,
+                        onUpdateCalibrationBounds = { l, r, w ->
+                            viewModel.updateCalibration(leftNorm = l, rightNorm = r, canvasWidthPx = w)
+                        },
+                        onSelectReference = { ref -> viewModel.updateCalibration(reference = ref) },
+                        onUpdateTilt = { tilt -> viewModel.updateCalibration(tiltDegrees = tilt) },
+                        onPickPhoto = {
+                            photoPickerLauncher.launch(
+                                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+                            )
+                        },
+                        onCapturePhoto = {
+                            val hasCam = ContextCompat.checkSelfPermission(
+                                this@MainActivity,
+                                Manifest.permission.CAMERA,
+                            ) == PackageManager.PERMISSION_GRANTED
+                            if (hasCam) {
+                                cameraLauncher.launch(null)
+                            } else {
+                                cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+                            }
+                        },
+                        onResetRig = { viewModel.updateCalibration(resetRig = true) },
+                        onSelectEyeTarget = viewModel::selectEyeTarget,
+                        onNudgeTarget = { dx, dy ->
+                            viewModel.movePupilTarget(state.activeEyeTarget, dx, dy)
+                        },
+                        onDragLoupe = viewModel::movePupilTarget,
+                        onUpdateFrameBox = { a, dbl, t, b, rim ->
+                            viewModel.updateFrameBox(
+                                lensWidthMm = a,
+                                bridgeMm = dbl,
+                                templeMm = t,
+                                lensHeightMm = b,
+                                lowerRimYNorm = rim,
+                            )
+                        },
+                        onApplyFrameCode = { code -> viewModel.updateFrameBox(codeOverride = code) },
+                        onSaveMeasurement = viewModel::saveCurrentMeasurement,
+                        onShareSummary = {
+                            val (plain, _, _) = viewModel.buildExportPayloads()
+                            shareTextSummary(plain)
+                        },
+                        onSelectProfile = viewModel::selectProfile,
+                        onDeleteProfile = viewModel::deleteProfile,
+                        onExportPdf = { pdfExportLauncher.launch("optimill_optician_sheet.pdf") },
+                        onExportCsv = { csvExportLauncher.launch("optimill_profiles.csv") },
+                        onOpenModal = viewModel::setActiveModal,
+                        onClearSnackbar = viewModel::clearSnackbar,
+                    ),
                 )
 
-                if (state.showProSheet) {
-                    ProPaywallSheet(
+                when (state.activeModal) {
+                    ActiveModalSheet.PRO -> ProPaywallSheet(
                         state = state,
                         onSelectPlan = { plan -> viewModel.launchPlayPurchase(this@MainActivity, plan) },
                         onRestorePurchases = viewModel::restorePlayPurchases,
-                        onDismiss = { viewModel.toggleProSheet(false) },
+                        onDismiss = { viewModel.setActiveModal(ActiveModalSheet.NONE) },
                     )
-                }
-
-                if (state.showSettingsSheet) {
-                    LabSettingsSheet(
+                    ActiveModalSheet.SETTINGS -> LabSettingsSheet(
                         state = state,
-                        onSetThemeMode = viewModel::setThemeMode,
-                        onSetDynamicColor = viewModel::setDynamicColor,
-                        onSetReadingDistance = viewModel::setReadingDistance,
-                        onSetDebugProPreview = viewModel::setDebugProPreview,
-                        onCloudSignIn = { viewModel.signInCloudVault(this@MainActivity) },
-                        onCloudSyncNow = viewModel::syncCloudVaultNow,
-                        onCloudSignOut = viewModel::signOutCloudVault,
-                        onDismiss = { viewModel.toggleSettingsSheet(false) },
+                        onSetThemeMode = { viewModel.onSettingsIntent(SettingsIntent.Theme(it)) },
+                        onSetDynamicColor = {
+                            viewModel.onSettingsIntent(SettingsIntent.DynamicColor(it))
+                        },
+                        onSetReadingDistance = {
+                            viewModel.onSettingsIntent(SettingsIntent.ReadingDistance(it))
+                        },
+                        onSetDebugProPreview = {
+                            viewModel.onSettingsIntent(SettingsIntent.DebugProPreview(it))
+                        },
+                        onCloudSignIn = {
+                            viewModel.onCloudIntent(CloudIntent.SignIn(this@MainActivity))
+                        },
+                        onCloudSyncNow = { viewModel.onCloudIntent(CloudIntent.SyncNow) },
+                        onCloudSignOut = { viewModel.onCloudIntent(CloudIntent.SignOut) },
+                        onDismiss = { viewModel.setActiveModal(ActiveModalSheet.NONE) },
                     )
-                }
-
-                if (state.showRxSheet) {
-                    RxScannerModalSheet(
+                    ActiveModalSheet.RX_SCAN -> RxScannerModalSheet(
                         state = state,
                         onRxTextChange = viewModel::updateRxInputText,
                         onPickPhoto = {
@@ -154,15 +176,13 @@ class MainActivity : ComponentActivity() {
                             )
                         },
                         onRunScan = viewModel::runGeminiRxScan,
-                        onDismiss = { viewModel.toggleRxSheet(false) },
+                        onDismiss = { viewModel.setActiveModal(ActiveModalSheet.NONE) },
                     )
-                }
-
-                if (state.showNewProfileDialog) {
-                    NewFamilyProfileDialog(
+                    ActiveModalSheet.NEW_PROFILE -> NewFamilyProfileDialog(
                         onCreate = viewModel::addFamilyProfile,
-                        onDismiss = { viewModel.toggleNewProfileDialog(false) },
+                        onDismiss = { viewModel.setActiveModal(ActiveModalSheet.NONE) },
                     )
+                    ActiveModalSheet.NONE -> Unit
                 }
             }
         }
@@ -182,7 +202,7 @@ class MainActivity : ComponentActivity() {
         if (intent == null) return
         when (intent.action) {
             ACTION_SHORTCUT_FRAME_FIT -> viewModel.selectStep(WorkbenchStep.FRAME_FIT)
-            ACTION_SHORTCUT_SCAN_RX -> viewModel.toggleRxSheet(true)
+            ACTION_SHORTCUT_SCAN_RX -> viewModel.setActiveModal(ActiveModalSheet.RX_SCAN)
             Intent.ACTION_SEND -> {
                 val uri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
